@@ -2015,6 +2015,54 @@ body.ai-drawer-open .ai-copilot-trigger,
 }
 
 /* Messages Area */
+/* Talking avatar (advisor.lets.gen.in) above the Copilot conversation */
+.ai-avatar-stage {
+  position: relative;
+  flex: 0 0 210px;
+  background: #bdb7af;
+  border-bottom: 1px solid var(--border-subtle);
+  overflow: hidden;
+}
+.ai-avatar-stage.is-hidden {
+  flex-basis: 34px;
+  background: var(--bg-surface-alt);
+}
+.ai-avatar-frame {
+  width: 100%;
+  height: 100%;
+}
+.ai-avatar-toggle {
+  position: absolute;
+  top: 6px;
+  right: 8px;
+  z-index: 1;
+  padding: 3px 10px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.6;
+  color: #fff;
+  background: rgba(15, 23, 42, 0.55);
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.ai-avatar-stage.is-hidden .ai-avatar-toggle {
+  color: var(--text-secondary, #475569);
+  background: transparent;
+}
+.ai-avatar-toggle:focus-visible {
+  outline: 2px solid #7c3aed;
+  outline-offset: 2px;
+}
+/* Give the conversation the same room it had before the avatar was added */
+.ai-copilot-drawer:has(.ai-avatar-stage:not(.is-hidden)) {
+  height: 780px;
+}
+@media (max-width: 768px) {
+  .ai-avatar-stage { flex-basis: 170px; }
+}
+
 .ai-messages-container {
   flex: 1;
   overflow-y: auto;
