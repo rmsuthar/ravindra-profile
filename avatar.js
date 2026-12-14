@@ -60,6 +60,7 @@
     menuBtn.setAttribute('aria-controls', menu.id);
     [
       { href: ORIGIN + '/demo/clinic?ref=ravindra', text: 'Clinic receptionist demo', sub: 'The same avatar as a business assistant' },
+      { href: ORIGIN + '/avatars?ref=ravindra', text: 'Avatar library', sub: 'Pick a face for your business' },
       { href: ORIGIN + '/?ref=ravindra', text: 'Add it to your website', sub: 'Any industry \u00b7 one script tag' }
     ].forEach(function (item) {
       var a = document.createElement('a');
