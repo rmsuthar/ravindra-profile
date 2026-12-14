@@ -3,7 +3,7 @@
  * Loads only when the drawer is first opened, then speaks each new Copilot answer with lip-sync.
  * Approval is server-side: the avatar service only serves this site's profile ("ravindra") to
  * https://ravindra.lets.gen.in. Visitors can switch between Alex and Nora, or hide the avatar;
- * both choices are remembered. A small link points to the service's integration page.
+ * both choices are remembered. A small menu links to the live clinic demo and the service's integration page.
  */
 (function () {
   'use strict';
@@ -44,14 +44,48 @@
     // Top-right actions: link to the integration page + hide/show
     var actions = document.createElement('div');
     actions.className = 'ai-avatar-actions';
-    var embedLink = document.createElement('a');
-    embedLink.className = 'ai-avatar-embed-link';
-    embedLink.href = ORIGIN + '/integrate';
-    embedLink.target = '_blank';
-    embedLink.rel = 'noopener';
-    embedLink.textContent = 'Add to your site \u2197';
-    embedLink.title = 'Add this talking avatar to your own website (opens in a new tab)';
-    actions.appendChild(embedLink);
+    // "Get this avatar" menu: live clinic demo + how to embed it
+    var menuWrap = document.createElement('div');
+    menuWrap.className = 'ai-avatar-more';
+    var menuBtn = document.createElement('button');
+    menuBtn.type = 'button';
+    menuBtn.className = 'ai-avatar-more-btn';
+    menuBtn.textContent = 'Get this avatar \u25BE';
+    menuBtn.setAttribute('aria-haspopup', 'true');
+    menuBtn.setAttribute('aria-expanded', 'false');
+    var menu = document.createElement('div');
+    menu.className = 'ai-avatar-menu';
+    menu.id = 'ai-avatar-menu';
+    menu.hidden = true;
+    menuBtn.setAttribute('aria-controls', menu.id);
+    [
+      { href: ORIGIN + '/demo/clinic', text: 'Clinic receptionist demo', sub: 'The same avatar as a business assistant' },
+      { href: ORIGIN + '/integrate', text: 'Add it to your website', sub: 'Any industry \u00b7 one script tag' }
+    ].forEach(function (item) {
+      var a = document.createElement('a');
+      a.href = item.href;
+      a.target = '_blank';
+      a.rel = 'noopener';
+      a.innerHTML = '<strong></strong><span></span>';
+      a.firstChild.textContent = item.text + ' \u2197';
+      a.lastChild.textContent = item.sub;
+      a.addEventListener('click', function () { setMenu(false); });
+      menu.appendChild(a);
+    });
+    function setMenu(open) {
+      menu.hidden = !open;
+      stage.classList.toggle('menu-open', open);
+      menuBtn.setAttribute('aria-expanded', String(open));
+      if (open && menu.firstChild) menu.firstChild.focus();
+    }
+    menuBtn.addEventListener('click', function () { setMenu(menu.hidden); });
+    menuWrap.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !menu.hidden) { e.stopPropagation(); setMenu(false); menuBtn.focus(); }
+    });
+    document.addEventListener('click', function (e) { if (!menu.hidden && !menuWrap.contains(e.target)) setMenu(false); });
+    menuWrap.appendChild(menuBtn);
+    menuWrap.appendChild(menu);
+    actions.appendChild(menuWrap);
     var toggle = document.createElement('button');
     toggle.type = 'button';
     toggle.className = 'ai-avatar-toggle';

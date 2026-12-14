@@ -2026,6 +2026,9 @@ body.ai-drawer-open .ai-copilot-trigger,
 .ai-avatar-stage.is-hidden {
   flex-basis: 34px;
   background: var(--bg-surface-alt);
+  /* let the "Get this avatar" menu drop over the conversation */
+  overflow: visible;
+  z-index: 3;
 }
 .ai-avatar-frame {
   width: 100%;
@@ -2086,25 +2089,74 @@ body.ai-drawer-open .ai-copilot-trigger,
 .ai-avatar-stage.is-hidden .ai-avatar-picker {
   display: none;
 }
-.ai-avatar-embed-link {
+.ai-avatar-more {
+  position: relative;
+}
+.ai-avatar-more-btn {
   padding: 3px 10px;
+  font-family: inherit;
   font-size: 12px;
   font-weight: 600;
   line-height: 1.6;
   color: #fff;
-  text-decoration: none;
   white-space: nowrap;
   background: rgba(15, 23, 42, 0.55);
+  border: 0;
   border-radius: 999px;
+  cursor: pointer;
 }
-.ai-avatar-embed-link:hover {
-  background: rgba(15, 23, 42, 0.78);
+.ai-avatar-more-btn:hover,
+.ai-avatar-more-btn[aria-expanded="true"] {
+  background: rgba(15, 23, 42, 0.8);
 }
-.ai-avatar-embed-link:focus-visible {
+.ai-avatar-more-btn:focus-visible,
+.ai-avatar-menu a:focus-visible {
   outline: 2px solid #7c3aed;
   outline-offset: 2px;
 }
-.ai-avatar-stage.is-hidden .ai-avatar-embed-link {
+.ai-avatar-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: 2;
+  width: 236px;
+  padding: 6px;
+  background: var(--bg-surface, #fff);
+  border: 1px solid var(--border-subtle, #e2e8f0);
+  border-radius: 12px;
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.22);
+}
+/* Let the open menu extend past the strip, over the conversation */
+.ai-avatar-stage.menu-open {
+  overflow: visible;
+  z-index: 3;
+}
+.ai-avatar-menu[hidden] {
+  display: none;
+}
+.ai-avatar-menu a {
+  display: block;
+  padding: 7px 9px;
+  border-radius: 8px;
+  color: var(--text-primary, #0f172a);
+  text-decoration: none;
+}
+.ai-avatar-menu a:hover {
+  background: var(--bg-surface-alt, #f1f5f9);
+}
+.ai-avatar-menu strong {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+.ai-avatar-menu span {
+  display: block;
+  font-size: 11.5px;
+  line-height: 1.35;
+  color: var(--text-muted, #475569);
+}
+.ai-avatar-stage.is-hidden .ai-avatar-more-btn {
   color: var(--text-secondary, #475569);
   background: transparent;
 }
@@ -2125,7 +2177,8 @@ body.ai-drawer-open .ai-copilot-trigger,
 }
 @media (max-width: 360px) {
   .ai-avatar-actions { gap: 4px; right: 6px; }
-  .ai-avatar-embed-link, .ai-avatar-toggle { padding: 3px 7px; font-size: 11px; }
+  .ai-avatar-more-btn, .ai-avatar-toggle { padding: 3px 7px; font-size: 11px; }
+  .ai-avatar-menu { width: 208px; }
 }
 
 .ai-messages-container {
