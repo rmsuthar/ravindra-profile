@@ -973,6 +973,10 @@ Guidelines:
         url.pathname = '/mfe-architecture.html';
         assetRequest = new Request(url.toString(), request);
       }
+      if (url.pathname === '/privacy' || url.pathname === '/cookies') {
+        url.pathname = '/privacy.html';
+        assetRequest = new Request(url.toString(), request);
+      }
       if (url.pathname === '/blog') {
         url.pathname = '/blog.html';
         assetRequest = new Request(url.toString(), request);
