@@ -59,8 +59,8 @@
     menu.hidden = true;
     menuBtn.setAttribute('aria-controls', menu.id);
     [
-      { href: ORIGIN + '/demo/clinic', text: 'Clinic receptionist demo', sub: 'The same avatar as a business assistant' },
-      { href: ORIGIN + '/', text: 'Add it to your website', sub: 'Any industry \u00b7 one script tag' }
+      { href: ORIGIN + '/demo/clinic?ref=ravindra', text: 'Clinic receptionist demo', sub: 'The same avatar as a business assistant' },
+      { href: ORIGIN + '/?ref=ravindra', text: 'Add it to your website', sub: 'Any industry \u00b7 one script tag' }
     ].forEach(function (item) {
       var a = document.createElement('a');
       a.href = item.href;
