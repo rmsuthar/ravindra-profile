@@ -1,5 +1,5 @@
 /**
- * Talking avatar for the AI Copilot drawer (served by https://advisor.lets.gen.in).
+ * Talking avatar for the AI Copilot drawer (served by https://avatarsync.lets.gen.in).
  * Loads only when the drawer is first opened, then speaks each new Copilot answer with lip-sync.
  * Approval is server-side: the avatar service only serves this site's profile ("ravindra") to
  * https://ravindra.lets.gen.in. Visitors can switch between Alex and Nora, or hide the avatar;
@@ -7,7 +7,7 @@
  */
 (function () {
   'use strict';
-  var ORIGIN = 'https://advisor.lets.gen.in';
+  var ORIGIN = 'https://avatarsync.lets.gen.in';
   var HIDDEN_KEY = 'ravindra-avatar-hidden';
   var ADVISOR_KEY = 'ravindra-avatar-advisor';
   var ADVISORS = [{ id: 'alex', name: 'Alex' }, { id: 'nora', name: 'Nora' }];

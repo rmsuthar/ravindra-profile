@@ -2015,7 +2015,7 @@ body.ai-drawer-open .ai-copilot-trigger,
 }
 
 /* Messages Area */
-/* Talking avatar (advisor.lets.gen.in) above the Copilot conversation */
+/* Talking avatar (avatarsync.lets.gen.in) above the Copilot conversation */
 .ai-avatar-stage {
   position: relative;
   flex: 0 0 210px;
