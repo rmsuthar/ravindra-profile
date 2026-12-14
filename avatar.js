@@ -3,7 +3,7 @@
  * Loads only when the drawer is first opened, then speaks each new Copilot answer with lip-sync.
  * Approval is server-side: the avatar service only serves this site's profile ("ravindra") to
  * https://ravindra.lets.gen.in. Visitors can switch between Alex and Nora, or hide the avatar;
- * both choices are remembered.
+ * both choices are remembered. A small link points to the service's integration page.
  */
 (function () {
   'use strict';
@@ -41,10 +41,22 @@
   function build() {
     stage = document.createElement('div');
     stage.className = 'ai-avatar-stage';
+    // Top-right actions: link to the integration page + hide/show
+    var actions = document.createElement('div');
+    actions.className = 'ai-avatar-actions';
+    var embedLink = document.createElement('a');
+    embedLink.className = 'ai-avatar-embed-link';
+    embedLink.href = ORIGIN + '/integrate';
+    embedLink.target = '_blank';
+    embedLink.rel = 'noopener';
+    embedLink.textContent = 'Add to your site \u2197';
+    embedLink.title = 'Add this talking avatar to your own website (opens in a new tab)';
+    actions.appendChild(embedLink);
     var toggle = document.createElement('button');
     toggle.type = 'button';
     toggle.className = 'ai-avatar-toggle';
-    stage.appendChild(toggle);
+    actions.appendChild(toggle);
+    stage.appendChild(actions);
 
     // Alex / Nora switch
     var picker = document.createElement('div');
