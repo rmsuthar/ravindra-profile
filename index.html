@@ -92,7 +92,7 @@
   </script>
 
   <!-- Preload Stylesheet -->
-  <link rel="stylesheet" href="style.css?v=20261214-v10">
+  <link rel="stylesheet" href="style.css?v=20261216-v1">
 </head>
 
 <body>
@@ -1556,6 +1556,55 @@
 
       <div class="projects-grid">
 
+        <!-- AvatarSync -->
+        <article class="project-card">
+          <header class="project-header">
+            <div>
+              <h3 class="project-title">AvatarSync <span class="project-subtitle">&bull; Real-Time Talking 3D Avatars for Websites</span></h3>
+              <div class="project-category-role">Creator &bull; Dec 2026 &ndash; Present (Early Access) &bull; Browser-Rendered WebGL &bull; Workers AI &amp; Edge SDKs</div>
+            </div>
+            <div class="project-header-actions">
+              <span class="project-badge">Early Access</span>
+              <a href="https://avatarsync.lets.gen.in" target="_blank" rel="noopener noreferrer"
+                class="btn btn-sm btn-primary">
+                <span>Launch AvatarSync</span>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                  <polyline points="15 3 21 3 21 9"></polyline>
+                  <line x1="10" y1="14" x2="21" y2="3"></line>
+                </svg>
+              </a>
+              <a href="https://avatarsync.lets.gen.in/demo" target="_blank" rel="noopener noreferrer"
+                class="btn btn-sm" title="Wealth Advisor Live Demo (Fictional)">
+                <span>Advisor Demo</span>
+              </a>
+              <a href="https://avatarsync.lets.gen.in/demo/clinic" target="_blank" rel="noopener noreferrer"
+                class="btn btn-sm" title="Clinic Receptionist Live Demo (Fictional)">
+                <span>Clinic Demo</span>
+              </a>
+            </div>
+          </header>
+          <ul class="project-bullets">
+            <li><strong>Zero Server Video Streaming Architecture:</strong> Adds a real-time talking 3D avatar to any website with a single script tag, reading site content aloud or answering visitor questions using AI grounded in business knowledge. Unlike traditional server-rendered video avatars, AvatarSync renders the avatar live inside the visitor&rsquo;s browser&mdash;eliminating video streaming bandwidth and per-minute rendering costs.</li>
+            <li><strong>TypeScript Lip-Sync &amp; WebGL Engine:</strong> Engineered a custom TypeScript lip-sync engine that converts text into timed mouth shapes (visemes) synchronized to voice output across both browser speech synthesis and recorded audio via Web Audio API, driving a real-time Three.js / React Three Fiber WebGL avatar with blinking, breathing, eye and head motion, and custom skin and hair shading.</li>
+            <li><strong>Grounded Workers AI &amp; Cost Governance:</strong> Built Cloudflare Workers AI responses grounded directly in each business&rsquo;s own content (backed by Durable Objects and D1), complete with question screening, voice input, and daily usage caps to control inference costs.</li>
+            <li><strong>Multi-Platform Embed SDKs &amp; Domain Authorization:</strong> Shipped a lightweight JavaScript embed SDK alongside early-access native iOS (Swift) and Android (Kotlin) SDKs, protected by domain and app-key authorization so only approved websites and applications can load an avatar.</li>
+            <li><strong>Edge Asset Delivery &amp; Fast First Paint:</strong> Optimized runtime startup with compressed 3D models, early asset downloading, and service-worker caching on Cloudflare Workers; includes interactive live demos for a fictional <a href="https://avatarsync.lets.gen.in/demo" target="_blank" rel="noopener noreferrer" class="project-doc-link">Wealth Advisor (/demo) &rarr;</a> and <a href="https://avatarsync.lets.gen.in/demo/clinic" target="_blank" rel="noopener noreferrer" class="project-doc-link">Clinic Receptionist (/demo/clinic) &rarr;</a>.</li>
+          </ul>
+          <footer class="project-footer">
+            <div class="project-tags">
+              <span class="badge badge-ai">React 19</span>
+              <span class="badge badge-code">TypeScript</span>
+              <span class="badge">Three.js &amp; React Three Fiber</span>
+              <span class="badge">WebGL &amp; Web Audio API</span>
+              <span class="badge badge-ai">Cloudflare Workers AI</span>
+              <span class="badge">Durable Objects &amp; D1</span>
+              <span class="badge">Swift &amp; Kotlin SDKs</span>
+              <span class="badge">Early Access</span>
+            </div>
+          </footer>
+        </article>
+
         <!-- PixiFormUI -->
         <article class="project-card">
           <header class="project-header">
@@ -2189,7 +2238,7 @@
   </section>
 
   <!-- App Script -->
-  <script src="app.js?v=20261127-v1" defer></script>
+  <script src="app.js?v=20261216-v1" defer></script>
   <script src="avatar.js?v=20261214-v10" defer></script>
 </body>
 
