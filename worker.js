@@ -33,9 +33,17 @@ Answer questions directly, professionally, and concisely in 2 to 4 paragraphs. U
 
 const AI_MODELS = [
   '@cf/meta/llama-3.3-70b-instruct-fp8-fast',
-  '@cf/meta/llama-3.2-3b-instruct',
-  '@cf/meta/llama-3.2-1b-instruct'
+  '@cf/meta/llama-4-scout-17b-16e-instruct',
+  '@cf/meta/llama-3.1-8b-instruct-fast'
 ];
+
+function extractAiText(aiResult) {
+  if (!aiResult || typeof aiResult !== 'object') return '';
+  if (typeof aiResult.response === 'string') return aiResult.response;
+  if (typeof aiResult.text === 'string') return aiResult.text;
+  const choiceContent = aiResult.choices?.[0]?.message?.content;
+  return typeof choiceContent === 'string' ? choiceContent : '';
+}
 
 const KNOWLEDGE_FALLBACKS = [
   {
@@ -590,37 +598,42 @@ export default {
 
       // If dynamic fresh generation requested and AI binding is available, attempt real-time LLM generation
       if (isFresh && env.AI && typeof env.AI.run === 'function') {
-        try {
-          const aiResult = await env.AI.run(AI_MODELS[1] || AI_MODELS[0], {
-            messages: [
-              {
-                role: 'system',
-                content: `You are the executive AI copilot for Ravindrakumar M. Suthar (Senior Principal Architect & Engineering Leader at Citicorp, 20+ yrs total experience, 13+ yrs in enterprise BFSI).
+        const soundbiteModels = [AI_MODELS[2], AI_MODELS[1], AI_MODELS[0]];
+        for (const model of soundbiteModels) {
+          try {
+            const aiResult = await env.AI.run(model, {
+              messages: [
+                {
+                  role: 'system',
+                  content: `You are the executive AI copilot for Ravindrakumar M. Suthar (Senior Principal Architect & Engineering Leader at Citicorp, 20+ yrs total experience, 13+ yrs in enterprise BFSI).
 Generate exactly one crisp, inspiring, authoritative architectural quote or engineering metric (1 to 2 sentences max) reflecting his expertise in micro-frontends, AEM AI migration agents, StateGuard.js DOM security, 50% CWV gains, under 8% attrition, or WCAG 2.2 AA.
 Output valid JSON with keys: "quote", "theme", "category". No extra markdown.`
-              },
-              { role: 'user', content: 'Generate a fresh high-impact architectural soundbite for a visiting engineering leader.' }
-            ],
-            max_tokens: 180,
-            temperature: 0.7
-          });
+                },
+                { role: 'user', content: 'Generate a fresh high-impact architectural soundbite for a visiting engineering leader.' }
+              ],
+              max_tokens: 180,
+              temperature: 0.7
+            });
 
-          if (aiResult && (aiResult.response || aiResult.text)) {
-            const cleaned = (aiResult.response || aiResult.text).replace(/```json/gi, '').replace(/```/g, '').trim();
-            const parsed = JSON.parse(cleaned);
-            if (parsed.quote) {
-              return new Response(JSON.stringify({
-                ...parsed,
-                source: 'Cloudflare Workers AI (Real-Time Generation @ Edge)',
-                edgeColo: request.cf?.colo || 'EDGE',
-                timestamp: new Date().toISOString()
-              }), {
-                headers: { ...corsHeaders, 'Content-Type': 'application/json' }
-              });
+            const rawText = extractAiText(aiResult);
+            if (rawText) {
+              const cleaned = rawText.replace(/```json/gi, '').replace(/```/g, '').trim();
+              const jsonMatch = cleaned.match(/\{[\s\S]*\}/);
+              const parsed = JSON.parse(jsonMatch ? jsonMatch[0] : cleaned);
+              if (parsed.quote) {
+                return new Response(JSON.stringify({
+                  ...parsed,
+                  source: `Cloudflare Workers AI (${model} @ Edge)`,
+                  edgeColo: request.cf?.colo || 'EDGE',
+                  timestamp: new Date().toISOString()
+                }), {
+                  headers: { ...corsHeaders, 'Content-Type': 'application/json' }
+                });
+              }
             }
+          } catch (e) {
+            console.error(`AI soundbite generation note (${model}):`, e.message);
           }
-        } catch (e) {
-          console.error('AI soundbite generation note:', e.message);
         }
       }
 
@@ -682,8 +695,9 @@ Output valid JSON with keys: "quote", "theme", "category". No extra markdown.`
                 temperature: 0.3
               });
 
-              if (aiResult && (aiResult.response || aiResult.text)) {
-                aiResponseText = aiResult.response || aiResult.text;
+              const text = extractAiText(aiResult);
+              if (text) {
+                aiResponseText = text;
                 source = `Cloudflare Workers AI (${model} @ Edge)`;
                 break;
               }
@@ -766,10 +780,11 @@ Provide a structured evaluation in valid JSON with these exact keys:
                 temperature: 0.2
               });
 
-              if (aiResult && (aiResult.response || aiResult.text)) {
-                const text = aiResult.response || aiResult.text;
+              const text = extractAiText(aiResult);
+              if (text) {
                 const cleaned = text.replace(/```json/gi, '').replace(/```/g, '').trim();
-                matchResult = JSON.parse(cleaned);
+                const jsonMatch = cleaned.match(/\{[\s\S]*\}/);
+                matchResult = JSON.parse(jsonMatch ? jsonMatch[0] : cleaned);
                 source = `Cloudflare Workers AI (${model} @ Edge)`;
                 break;
               }
@@ -912,8 +927,9 @@ Guidelines:
                 temperature: 0.35
               });
 
-              if (aiResult && (aiResult.response || aiResult.text)) {
-                coverLetter = (aiResult.response || aiResult.text).replace(/```(?:markdown|text)?/gi, '').replace(/```/g, '').trim();
+              const rawLetter = extractAiText(aiResult);
+              if (rawLetter) {
+                coverLetter = rawLetter.replace(/```(?:markdown|text)?/gi, '').replace(/```/g, '').trim();
                 source = `Cloudflare Workers AI (${model} @ Edge)`;
                 break;
               }
