@@ -1,0 +1,1059 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agentic UI Patterns: Streaming Outputs, Long-Running Async Tasks, Event-Driven State &amp; Production LLM Backends | Ravindrakumar Suthar</title>
+  <meta name="description"
+    content="An enterprise systems architectural guide to agentic UI patterns: streaming model outputs (SSE/ReadableStream), resumable long-running async tasks, event-driven finite state machines, and integrating LLM/agent backends into production web frontends by Senior Principal Architect Ravindrakumar M. Suthar.">
+  <meta name="author" content="Ravindrakumar M. Suthar">
+  <meta name="keywords"
+    content="Agentic UI Patterns, Streaming LLM UI, Server-Sent Events, ReadableStream, Long-Running Async Tasks, Event-Driven State, State Machines, Finite State Machine, LLM Backend Integration, Cloudflare Workers AI, Durable Objects, Model Context Protocol, MCP, React 19, TypeScript, AvatarSync, Citicorp, Ravindrakumar Suthar">
+
+  <link rel="canonical" href="https://ravindra.lets.gen.in/streaming-async-agentic-ui">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="alternate icon" href="favicon.ico">
+  <link rel="stylesheet" href="style.css?v=20261222-v1">
+
+  <!-- OpenGraph Metadata -->
+  <meta property="og:title"
+    content="Agentic UI Patterns: Streaming Outputs, Long-Running Async Tasks, Event-Driven State &amp; Production LLM Backends | Ravindrakumar Suthar">
+  <meta property="og:description"
+    content="Production architecture blueprint for interfaces driven by streaming model outputs, durable long-running async jobs, event-sourced UI state machines, and resilient LLM backend integration.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://ravindra.lets.gen.in/streaming-async-agentic-ui">
+  <meta property="og:site_name" content="Ravindrakumar Suthar - Engineering Journal">
+  <meta property="og:image" content="https://ravindra.lets.gen.in/og-image.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Ravindrakumar M. Suthar, Senior Principal Architect and Engineering Leader, ravindra.lets.gen.in">
+
+  <!-- Twitter Card Metadata -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title"
+    content="Agentic UI Patterns: Streaming Outputs, Long-Running Async Tasks &amp; Event-Driven State">
+  <meta name="twitter:description"
+    content="Enterprise blueprint for streaming LLM UX, resumable async agent runs, event-sourced frontend state machines, and edge BFF LLM integration.">
+  <meta name="twitter:image" content="https://ravindra.lets.gen.in/og-image.jpg">
+
+  <!-- AI Discovery & GEO Metadata -->
+  <meta name="ai-summary"
+    content="Comprehensive enterprise architectural whitepaper on production Agentic UI patterns: interfaces driven by streaming model outputs (Typed SSE over Fetch with ReadableStream backpressure, rAF token coalescing, progressive schema validation), resumable long-running async tasks (run-handle persistence with sequence cursors, Last-Event-ID replay, AbortController cancellation, BroadcastChannel tab sync), event-driven state architecture (event-sourced reducers and finite state machines replacing boolean flags), and integrating LLM/agent backends into production web frontends via Edge BFF Workers, multi-model fallback chains, cost caps, and credential-isolated MCP/tool boundaries. Includes production case studies from Citicorp Non-AEM to AEM Migration Agent, AvatarSync, PixiFormUI MCP, and Cloudflare Workers AI Copilot.">
+  <meta name="ai-topic"
+    content="Agentic UI Patterns, Streaming LLM Interfaces, Async Task Orchestration, Event-Driven Frontend State, LLM Backend Integration, Cloudflare Workers AI, Durable Objects, Model Context Protocol, React 19, TypeScript, Enterprise Architecture">
+  <meta name="ai-content-type" content="Enterprise Systems Architecture Specification & Whitepaper">
+  <meta name="ai-citation-author" content="Ravindrakumar M. Suthar, Senior Principal Architect & Engineering Leader">
+
+  <!-- Schema.org Article Structured Data (AEO Entity Graph) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "@id": "https://ravindra.lets.gen.in/streaming-async-agentic-ui#article",
+        "isPartOf": {
+          "@type": "WebSite",
+          "@id": "https://ravindra.lets.gen.in/#website",
+          "name": "Ravindrakumar Suthar Portfolio & Engineering Systems Hub",
+          "url": "https://ravindra.lets.gen.in/"
+        },
+        "headline": "Agentic UI Patterns: Streaming Outputs, Long-Running Async Tasks, Event-Driven State & Production LLM Backends",
+        "description": "Production architectural guide to building resilient agentic web interfaces powered by streaming model outputs, durable async task execution, event-driven state machines, and edge LLM/agent backends.",
+        "author": {
+          "@type": "Person",
+          "@id": "https://ravindra.lets.gen.in/#author",
+          "name": "Ravindrakumar M. Suthar",
+          "jobTitle": "Senior Principal Architect & Engineering Leader",
+          "worksFor": {
+            "@type": "Organization",
+            "name": "Citicorp Services India Pvt. Ltd.",
+            "url": "https://www.citigroup.com/"
+          },
+          "url": "https://ravindra.lets.gen.in/"
+        },
+        "datePublished": "2026-12-22",
+        "inLanguage": "en-US",
+        "mainEntityOfPage": "https://ravindra.lets.gen.in/streaming-async-agentic-ui",
+        "keywords": [
+          "Agentic UI Patterns",
+          "Streaming Model Outputs",
+          "Long-Running Async Tasks",
+          "Event-Driven State",
+          "Server-Sent Events",
+          "ReadableStream",
+          "Finite State Machine",
+          "LLM Backend Integration",
+          "Cloudflare Workers AI",
+          "Durable Objects",
+          "Model Context Protocol",
+          "React 19",
+          "TypeScript",
+          "AvatarSync",
+          "PixiFormUI"
+        ],
+        "about": [
+          {
+            "@type": "Thing",
+            "name": "Agentic User Interface Architecture"
+          },
+          {
+            "@type": "Thing",
+            "name": "Event-Driven Frontend State Management"
+          },
+          {
+            "@type": "Thing",
+            "name": "Production LLM & Agent Backend Integration"
+          }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://ravindra.lets.gen.in/streaming-async-agentic-ui#breadcrumb",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://ravindra.lets.gen.in/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Engineering Journal",
+            "item": "https://ravindra.lets.gen.in/blog"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Agentic UI Patterns & LLM Integration",
+            "item": "https://ravindra.lets.gen.in/streaming-async-agentic-ui"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    /* ── Whitepaper Layout & Typography Specifics ───────── */
+    .article-container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 2.5rem 1.25rem 5rem;
+    }
+
+    .top-nav {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .top-nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+      padding: 0 1.25rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .brand-badge {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+    }
+
+    .brand-logo {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+    }
+
+    .brand-info {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-name {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--text-primary);
+      line-height: 1.2;
+    }
+
+    .brand-title {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      line-height: 1.2;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    /* ── Breadcrumb & Article Header ──────────────────── */
+    .breadcrumbs {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 1.5rem;
+    }
+
+    .breadcrumbs a {
+      color: var(--brand-primary);
+      text-decoration: none;
+    }
+
+    .article-header {
+      margin-bottom: 2.5rem;
+      padding-bottom: 2rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .article-title {
+      font-size: clamp(2rem, 4.2vw, 2.85rem);
+      font-weight: 800;
+      line-height: 1.18;
+      color: var(--text-primary);
+      margin-bottom: 1rem;
+      letter-spacing: -0.025em;
+    }
+
+    .article-subtitle {
+      font-size: 1.18rem;
+      line-height: 1.6;
+      color: var(--text-secondary);
+      margin-bottom: 1.5rem;
+    }
+
+    .article-meta {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .author-lockup {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .author-lockup strong {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    /* ── Callouts, Tags & Architecture Blocks ─────────── */
+    .callout-box {
+      background: var(--surface-secondary);
+      border-left: 4px solid var(--brand-primary);
+      padding: 1.25rem 1.5rem;
+      border-radius: 0 8px 8px 0;
+      margin: 1.75rem 0;
+      font-size: 0.98rem;
+      line-height: 1.65;
+    }
+
+    .callout-box.ai-accent {
+      border-left-color: #6366f1;
+      background: #eef2ff;
+    }
+
+    .callout-box.success {
+      border-left-color: #059669;
+      background: #f0fdf4;
+    }
+
+    .callout-box.warning {
+      border-left-color: #d97706;
+      background: #fffbeb;
+    }
+
+    .callout-box strong {
+      color: var(--text-primary);
+    }
+
+    .toc-card {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 1.5rem 1.75rem;
+      margin: 2rem 0;
+    }
+
+    .toc-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .toc-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 0.5rem 1.5rem;
+    }
+
+    .toc-list li a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 0.92rem;
+      transition: color 0.2s ease;
+      display: inline-block;
+      padding: 0.15rem 0;
+    }
+
+    .toc-list li a:hover {
+      color: var(--brand-primary);
+      text-decoration: underline;
+    }
+
+    /* ── Section Heads & Body Copy ───────────────────── */
+    h2 {
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin: 2.75rem 0 1rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border-subtle);
+      letter-spacing: -0.015em;
+    }
+
+    h3 {
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin: 2rem 0 0.75rem;
+    }
+
+    p {
+      margin-bottom: 1.25rem;
+      line-height: 1.75;
+      color: var(--text-secondary);
+    }
+
+    ul, ol {
+      margin-bottom: 1.5rem;
+      padding-left: 1.5rem;
+      color: var(--text-secondary);
+      line-height: 1.7;
+    }
+
+    li {
+      margin-bottom: 0.45rem;
+    }
+
+    strong {
+      color: var(--text-primary);
+    }
+
+    /* ── Tables & Code Boxes ──────────────────────────── */
+    .table-container {
+      overflow-x: auto;
+      margin: 1.75rem 0;
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+      text-align: left;
+    }
+
+    th {
+      background: #f1f5f9;
+      color: var(--text-primary);
+      font-weight: 600;
+      padding: 0.85rem 1rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    td {
+      padding: 0.85rem 1rem;
+      border-bottom: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      vertical-align: top;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    pre {
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 1.25rem 1.5rem;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.86rem;
+      line-height: 1.6;
+      margin: 1.5rem 0;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.88em;
+      background: #f1f5f9;
+      color: #0f172a;
+      padding: 0.2rem 0.4rem;
+      border-radius: 4px;
+    }
+
+    pre code {
+      background: transparent;
+      color: inherit;
+      padding: 0;
+    }
+
+    /* ── Progress Bar ─────────────────────────────────── */
+    #reading-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #6366f1 0%, #0284c7 50%, #059669 100%);
+      width: 0%;
+      z-index: 1001;
+      transition: width 0.1s ease-out;
+    }
+
+    .badge-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 1rem;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.25rem 0.65rem;
+      border-radius: 9999px;
+      background: #f1f5f9;
+      color: #475569;
+      border: 1px solid #e2e8f0;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .badge.ai {
+      background: #eef2ff;
+      color: #4338ca;
+      border-color: #c7d2fe;
+    }
+
+    .badge.edge {
+      background: #f0fdf4;
+      color: #15803d;
+      border-color: #bbf7d0;
+    }
+
+    .badge.security {
+      background: #fef2f2;
+      color: #b91c1c;
+      border-color: #fecaca;
+    }
+
+    .author-card {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-top: 3.5rem;
+      display: flex;
+      gap: 1.25rem;
+      align-items: center;
+    }
+
+    .author-avatar {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: var(--brand-primary);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1.5rem;
+      flex-shrink: 0;
+    }
+  </style>
+</head>
+
+<body>
+  <div id="reading-progress"></div>
+
+  <!-- Sticky Top Navigation -->
+  <header class="top-nav" role="banner">
+    <div class="top-nav-inner">
+      <a href="/" class="brand-badge" aria-label="Ravindrakumar Suthar Executive Profile Home">
+        <img src="favicon.svg" alt="RS Logo" class="brand-logo" width="36" height="36">
+        <div class="brand-info">
+          <span class="brand-name">Ravindrakumar Suthar</span>
+          <span class="brand-title">Senior Principal Architect &amp; Engineering Leader</span>
+        </div>
+      </a>
+      <div class="nav-actions">
+        <a href="/" class="btn btn-sm">&larr; Profile &amp; CV</a>
+        <a href="/blog" class="btn btn-sm">Engineering Journal</a>
+        <a href="/agentic-ui-workflows" class="btn btn-sm">Task Editors</a>
+        <a href="/tools" class="btn btn-sm">Developer Tools</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="article-container">
+    <!-- Breadcrumbs -->
+    <nav class="breadcrumbs" aria-label="Breadcrumb navigation">
+      <a href="/">Home</a>
+      <span>&rsaquo;</span>
+      <a href="/blog">Engineering Journal</a>
+      <span>&rsaquo;</span>
+      <span>Agentic UI Patterns &amp; LLM Backends</span>
+    </nav>
+
+    <!-- Header -->
+    <header class="article-header">
+      <h1 class="article-title">Agentic UI Patterns: Streaming Model Outputs, Long-Running Async Tasks, Event-Driven State &amp; Production LLM Backends</h1>
+      <p class="article-subtitle">
+        A field-tested architectural blueprint for web applications where responses arrive incrementally, agent workflows span minutes across tool calls, UI state is governed by deterministic event streams, and LLM backends run safely behind edge BFF gateways.
+      </p>
+
+      <div class="article-meta">
+        <div class="author-lockup">
+          <span style="font-size: 1.25rem;">⚡</span>
+          <div>
+            <strong>Ravindrakumar M. Suthar</strong> &bull; Senior Principal Architect &amp; Engineering Leader
+          </div>
+        </div>
+        <span>&bull;</span>
+        <time datetime="2026-12-22">December 22, 2026</time>
+        <span>&bull;</span>
+        <span>22 min read</span>
+        <span>&bull;</span>
+        <span>Production Systems Specification</span>
+      </div>
+
+      <div class="badge-strip">
+        <span class="badge ai">Streaming Model Outputs</span>
+        <span class="badge ai">Long-Running Async Tasks</span>
+        <span class="badge ai">Event-Driven State</span>
+        <span class="badge edge">SSE &amp; ReadableStream</span>
+        <span class="badge edge">Cloudflare Workers AI &amp; Durable Objects</span>
+        <span class="badge security">Edge BFF &amp; Tool Guardrails</span>
+        <span class="badge">React 19 &amp; TypeScript</span>
+        <span class="badge">Model Context Protocol (MCP)</span>
+      </div>
+    </header>
+
+    <!-- Executive Summary Callout -->
+    <div class="callout-box ai-accent">
+      <strong>The Paradigm Shift in Frontend Engineering:</strong> Classic web interfaces follow a synchronous request-response mental model: send a JSON payload, wait 200ms with a spinner, render the result. <strong>Agentic interfaces break every assumption of that model.</strong> An LLM or autonomous agent streams partial tokens over 5–20 seconds, invokes multi-step tools over 30–300 seconds, pauses for human confirmation, survives browser reloads, and emits out-of-order status transitions. Treating an agent run like a standard REST <code>fetch()</code> call guarantees frozen threads, lost progress, race conditions, and runaway inference bills.
+    </div>
+
+    <!-- Table of Contents -->
+    <nav class="toc-card" aria-label="Table of Contents">
+      <div class="toc-title">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="8" y1="6" x2="21" y2="6"></line>
+          <line x1="8" y1="12" x2="21" y2="12"></line>
+          <line x1="8" y1="18" x2="21" y2="18"></line>
+          <line x1="3" y1="6" x2="3.01" y2="6"></line>
+          <line x1="3" y1="12" x2="3.01" y2="12"></line>
+          <line x1="3" y1="18" x2="3.01" y2="18"></line>
+        </svg>
+        <span>Architecture Blueprint Index</span>
+      </div>
+      <ul class="toc-list">
+        <li><a href="#section-1">1. Why Request-Response Breaks Under Agentic Workloads</a></li>
+        <li><a href="#section-2">2. Streaming Model Outputs Without Render Storms</a></li>
+        <li><a href="#section-3">3. Long-Running Async Tasks &amp; Cursor Replay</a></li>
+        <li><a href="#section-4">4. Event-Driven State Architecture &amp; Reducers</a></li>
+        <li><a href="#section-5">5. Integrating LLM &amp; Agent Backends Into Production UIs</a></li>
+        <li><a href="#section-6">6. Production Case Studies: Enterprise &amp; Edge</a></li>
+        <li><a href="#section-7">7. Production Verification Checklist</a></li>
+      </ul>
+    </nav>
+
+    <!-- ── Section 1 ── -->
+    <section id="section-1">
+      <h2>1. Why Request-Response Breaks Under Agentic Workloads</h2>
+      <p>
+        Across enterprise applications—from automated code migration platforms at Citicorp to real-time 3D web avatars and edge copilots—agentic systems fail in production for predictable structural reasons when teams apply CRUD UI patterns to non-deterministic AI backends:
+      </p>
+
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Failure Mode</th>
+              <th>Naive CRUD Assumption</th>
+              <th>Agentic Production Reality</th>
+              <th>Required UI Pattern</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Response Timing</strong></td>
+              <td>Single payload returns in &lt;500ms.</td>
+              <td>First token in 300ms; total reasoning + tool loop takes 8s–12m.</td>
+              <td>Typed SSE / NDJSON stream with progress steps and cancel signals.</td>
+            </tr>
+            <tr>
+              <td><strong>Connection Fragility</strong></td>
+              <td>Client holds HTTP connection until completion.</td>
+              <td>Mobile networks drop, users refresh tabs, or edge Workers hit idle limits.</td>
+              <td>Durable run ID + sequence cursor (<code>Last-Event-ID</code>) replay.</td>
+            </tr>
+            <tr>
+              <td><strong>State Modeling</strong></td>
+              <td>Scattered booleans (<code>isLoading</code>, <code>isError</code>).</td>
+              <td>Concurrent thinking, tool calls, retries, and human approval gates overlap.</td>
+              <td>Event-sourced append-only log + pure Finite State Machine reducer.</td>
+            </tr>
+            <tr>
+              <td><strong>Render Performance</strong></td>
+              <td>Re-render tree once on response arrival.</td>
+              <td>60–120 tokens/sec triggers 60Hz full-tree markdown &amp; layout thrash.</td>
+              <td>Frame-coalesced (<code>rAF</code>) buffers + fine-grained signals/isolated leaves.</td>
+            </tr>
+            <tr>
+              <td><strong>Security &amp; Cost</strong></td>
+              <td>Static REST endpoint validation.</td>
+              <td>Prompt injection, PII leakage, runaway tool loops, and unauthenticated spend.</td>
+              <td>Edge BFF proxy, schema-validated tool contracts, daily caps &amp; fallbacks.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>End-to-End Agentic Streaming &amp; Durable State Topology</h3>
+      <pre><code>+-------------------------------------------------------------------------------------------------------+
+|                       PRODUCTION AGENTIC UI &amp; EVENT-DRIVEN EXECUTION TOPOLOGY                         |
++-------------------------------------------------------------------------------------------------------+
+
+ [Browser / Web Frontend]
+   |-- User Action -> POST /api/runs (Idempotency-Key + AbortSignal)
+   |-- Event Reducer (idle -> streaming -> awaiting_approval -> completed)
+   |-- rAF Token Coalescer + Sentence-Buffered ARIA Live Region
+   |-- BroadcastChannel (multi-tab run mirror) + localStorage(lastSeq)
+   v
+ [Cloudflare Edge BFF / API Gateway (Zero Browser Secrets)]
+   |-- Origin / Domain Allowlist + Rate &amp; Daily Cost Caps
+   |-- PII Redaction &amp; Input Guardrails
+   |-- Multi-Model Router (Primary Model -> Fallback Model -> Deterministic Rule Engine)
+   v
+ [Durable Orchestrator (Cloudflare Durable Objects / Workflows / Job Queue)]
+   |-- Assigns monotonic seq #1, #2, #3... per runId
+   |-- Executes long-running tools (AST codemods, RAG retrieval, MCP tools)
+   |-- Emits Typed Events: run.started | step.update | tool.call | token.delta | approval.required
+   |-- Persists event log for ?afterSeq=N / Last-Event-ID reconnect replay
+   v
+ [LLM Inference &amp; Grounded Knowledge Store]
+   |-- Streaming Model Weights (Llama 3.3 / Gemini / Groq) + Structured JSON Schema Constraints
+   |-- Vector Store / D1 Grounded Knowledge Base</code></pre>
+    </section>
+
+    <!-- ── Section 2 ── -->
+    <section id="section-2">
+      <h2>2. Streaming Model Outputs Without Render Storms</h2>
+      <p>
+        Streaming tokens immediately transforms perceived latency: a 6-second response feels instantaneous when the first meaningful words appear within 350ms. Yet naive streaming implementations introduce two subtle production bugs: transport breakage and main-thread starvation.
+      </p>
+
+      <h3>Why Production Apps Prefer Fetch + ReadableStream Over Native EventSource</h3>
+      <p>
+        Browser-native <code>EventSource</code> only supports HTTP <code>GET</code>, cannot attach custom <code>Authorization</code> or CSRF headers, and fails to send structured JSON prompt bodies. Instead, production agentic frontends initiate streams with <code>fetch()</code> <code>POST</code> requests, parse Server-Sent Events (SSE) or Newline-Delimited JSON (NDJSON) via <code>response.body.pipeThrough(new TextDecoderStream())</code>, and wire an explicit <code>AbortController</code> so unmounted views or user clicks immediately terminate backend token generation.
+      </p>
+
+      <h3>Coalescing 100Hz Token Bursts &amp; Progressive Structured UI</h3>
+      <ul>
+        <li><strong>Frame Coalescing (60fps Cap):</strong> High-speed inference engines (such as Groq LPUs or Cloudflare Workers AI) can burst 150+ tokens per second. Appending to React state on every single chunk causes severe INP degradation. Buffer incoming <code>token.delta</code> strings in a mutable ref and flush to the UI once per animation frame (<code>requestAnimationFrame</code>) or every 32ms.</li>
+        <li><strong>Typed Event Multiplexing:</strong> Never stream raw untyped markdown alone when an agent performs multi-step work. Multiplex typed frames—<code>status</code>, <code>tool_start</code>, <code>tool_result</code>, <code>artifact_patch</code>, <code>text_delta</code>, and <code>usage</code>—so the UI renders progress pills, collapsible tool logs, and streaming prose cleanly without regex hacks over raw LLM text.</li>
+        <li><strong>Accessible Streaming (WCAG 2.2 AA/AAA):</strong> Updating an <code>aria-live="polite"</code> region on every token causes screen readers (NVDA, VoiceOver) to restart speech constantly. Always separate the visual streaming container (<code>aria-hidden</code> or <code>aria-busy="true"</code>) from a visually hidden live region that flushes only at completed sentences or terminal states.</li>
+      </ul>
+
+      <pre><code class="language-typescript">// TypeScript: Resilient Typed SSE Client with rAF Coalescing &amp; Last-Event-ID Resume
+export type AgentStreamEvent =
+  | { seq: number; type: 'run.started'; runId: string }
+  | { seq: number; type: 'step.update'; step: string; status: 'running' | 'done' | 'failed' }
+  | { seq: number; type: 'tool.call'; tool: string; callId: string; summary: string }
+  | { seq: number; type: 'token.delta'; text: string }
+  | { seq: number; type: 'approval.required'; gateId: string; action: string; diffPreview: string }
+  | { seq: number; type: 'run.completed'; usage: { promptTokens: number; completionTokens: number } }
+  | { seq: number; type: 'run.error'; message: string; retryable: boolean };
+
+export async function consumeAgentStream(
+  endpoint: string,
+  body: Record&lt;string, unknown&gt;,
+  onEvents: (events: AgentStreamEvent[]) =&gt; void,
+  opts: { signal: AbortSignal; afterSeq?: number }
+): Promise&lt;void&gt; {
+  const headers: Record&lt;string, string&gt; = {
+    'Content-Type': 'application/json',
+    Accept: 'text/event-stream',
+  };
+  if (typeof opts.afterSeq === 'number' &amp;&amp; opts.afterSeq &gt; 0) {
+    headers['Last-Event-ID'] = String(opts.afterSeq);
+  }
+
+  const res = await fetch(endpoint, {
+    method: 'POST',
+    headers,
+    body: JSON.stringify({ ...body, afterSeq: opts.afterSeq ?? 0 }),
+    signal: opts.signal,
+  });
+  if (!res.ok || !res.body) {
+    throw new Error(`Agent stream failed (${res.status})`);
+  }
+
+  const reader = res.body.pipeThrough(new TextDecoderStream()).getReader();
+  let buffer = '';
+  let batch: AgentStreamEvent[] = [];
+  let rafId: number | null = null;
+
+  const flush = () =&gt; {
+    if (batch.length &gt; 0) {
+      const toDispatch = batch;
+      batch = [];
+      onEvents(toDispatch);
+    }
+    rafId = null;
+  };
+
+  try {
+    while (true) {
+      const { value, done } = await reader.read();
+      if (done) break;
+      buffer += value;
+
+      const frames = buffer.split('\n\n');
+      buffer = frames.pop() ?? '';
+
+      for (const frame of frames) {
+        const dataLines = frame
+          .split('\n')
+          .filter((line) =&gt; line.startsWith('data:'))
+          .map((line) =&gt; line.slice(5).trimStart());
+        if (dataLines.length === 0) continue;
+
+        const raw = dataLines.join('\n');
+        if (raw === '[DONE]') continue;
+        batch.push(JSON.parse(raw) as AgentStreamEvent);
+      }
+
+      if (batch.length &gt; 0 &amp;&amp; rafId === null) {
+        rafId = requestAnimationFrame(flush);
+      }
+    }
+  } finally {
+    if (rafId !== null) cancelAnimationFrame(rafId);
+    flush();
+    reader.releaseLock();
+  }
+}</code></pre>
+    </section>
+
+    <!-- ── Section 3 ── -->
+    <section id="section-3">
+      <h2>3. Long-Running Async Tasks &amp; Cursor Replay</h2>
+      <p>
+        Real agentic work—analyzing 40 legacy templates, running static AST codemods, querying multi-tier verification rules, or waiting for human sign-off—cannot stay trapped inside an ephemeral HTTP connection. If a user switches Wi-Fi networks, refreshes the browser, or puts a laptop to sleep, the workflow must keep progressing on the server and reattach seamlessly.
+      </p>
+
+      <h3>The Durable Run-Handle Pattern</h3>
+      <ol>
+        <li><strong>Decouple Creation from Observation:</strong> <code>POST /api/agent/runs</code> validates inputs, persists an initial run record in a stateful coordinator (such as Cloudflare Durable Objects + D1, or a Redis Stream), enqueues execution, and immediately returns a durable <code>runId</code> alongside initial SSE events.</li>
+        <li><strong>Monotonic Sequence Numbers:</strong> Every state transition emitted by the backend agent loop gets a strictly increasing integer <code>seq</code> (<code>1, 2, 3, ...</code>) stored in the run's append-only log.</li>
+        <li><strong>Deterministic Reconnect &amp; Deduplication:</strong> The browser stores <code>(runId, lastSeq)</code> in <code>sessionStorage</code> / URL state. On reload or exponential-backoff SSE reconnect, the client connects to <code>GET /api/agent/runs/:runId/events?afterSeq=lastSeq</code>. The server replays missed events in milliseconds and seamlessly transitions to live tailing.</li>
+        <li><strong>Cooperative Cancellation &amp; Lease Heartbeats:</strong> Clicking <em>Stop</em> calls <code>POST /api/agent/runs/:runId/cancel</code> rather than merely closing the client socket, signaling the backend orchestrator to abort in-flight LLM calls and clean up locks.</li>
+        <li><strong>Cross-Tab Synchronization:</strong> Publishing dispatched <code>AgentStreamEvent</code> objects over a browser <code>BroadcastChannel</code> keeps duplicate tabs synchronized without multiplying SSE connections or backend load.</li>
+      </ol>
+
+      <div class="callout-box success">
+        <strong>Production Rule of Thumb:</strong> Never treat socket disconnect as cancellation, and never treat page refresh as failure. Separating transport lifetime (ephemeral SSE/WebSocket) from task lifetime (Durable Object / Workflow run state) eliminates 90% of "stuck agent" support tickets.
+      </div>
+    </section>
+
+    <!-- ── Section 4 ── -->
+    <section id="section-4">
+      <h2>4. Event-Driven State Architecture &amp; Reducers</h2>
+      <p>
+        Agentic UIs often degrade into boolean soup: <code>isLoading &amp;&amp; !isToolRunning &amp;&amp; hasPartialError</code>. When an agent pauses for human approval, retries a rate-limited tool, or streams partial diffs concurrently, boolean flags inevitably enter impossible states.
+      </p>
+      <p>
+        The cure is <strong>Event-Driven State Architecture</strong>: model the UI as a pure projection derived by reducing an ordered, deduplicated stream of domain events through a Finite State Machine (FSM).
+      </p>
+
+      <pre><code class="language-typescript">// TypeScript: Idempotent Event-Sourced Reducer for Agentic UI State
+export type RunPhase =
+  | 'idle'
+  | 'connecting'
+  | 'streaming'
+  | 'awaiting_approval'
+  | 'completed'
+  | 'cancelled'
+  | 'failed';
+
+export interface AgentRunState {
+  runId: string | null;
+  phase: RunPhase;
+  lastSeq: number;
+  steps: Record&lt;string, 'running' | 'done' | 'failed'&gt;;
+  tools: Array&lt;{ callId: string; tool: string; summary: string }&gt;;
+  outputText: string;
+  pendingGate: { gateId: string; action: string; diffPreview: string } | null;
+  error: { message: string; retryable: boolean } | null;
+}
+
+export function reduceAgentEvents(
+  state: AgentRunState,
+  incoming: AgentStreamEvent[]
+): AgentRunState {
+  let next = state;
+
+  for (const ev of incoming) {
+    // Idempotency guard: ignore replayed or duplicate sequence numbers
+    if (ev.seq &lt;= next.lastSeq) continue;
+
+    switch (ev.type) {
+      case 'run.started':
+        next = { ...next, runId: ev.runId, phase: 'streaming', lastSeq: ev.seq, error: null };
+        break;
+      case 'step.update':
+        next = {
+          ...next,
+          lastSeq: ev.seq,
+          steps: { ...next.steps, [ev.step]: ev.status },
+        };
+        break;
+      case 'tool.call':
+        next = {
+          ...next,
+          lastSeq: ev.seq,
+          tools: [...next.tools, { callId: ev.callId, tool: ev.tool, summary: ev.summary }],
+        };
+        break;
+      case 'token.delta':
+        next = {
+          ...next,
+          phase: 'streaming',
+          lastSeq: ev.seq,
+          outputText: next.outputText + ev.text,
+        };
+        break;
+      case 'approval.required':
+        next = {
+          ...next,
+          phase: 'awaiting_approval',
+          lastSeq: ev.seq,
+          pendingGate: { gateId: ev.gateId, action: ev.action, diffPreview: ev.diffPreview },
+        };
+        break;
+      case 'run.completed':
+        next = { ...next, phase: 'completed', lastSeq: ev.seq, pendingGate: null };
+        break;
+      case 'run.error':
+        next = {
+          ...next,
+          phase: 'failed',
+          lastSeq: ev.seq,
+          error: { message: ev.message, retryable: ev.retryable },
+        };
+        break;
+    }
+  }
+
+  return next;
+}</code></pre>
+
+      <p>
+        Notice the operational payoff of this design: because every UI frame is a pure function of <code>(initialState, events[])</code>, bugs reported by users can be reproduced offline in unit tests simply by replaying the JSON event trace recorded for that <code>runId</code>.
+      </p>
+    </section>
+
+    <!-- ── Section 5 ── -->
+    <section id="section-5">
+      <h2>5. Integrating LLM &amp; Agent Backends Into Production Web Frontends</h2>
+      <p>
+        Moving an AI prototype from localhost to production requires hardening the boundary between untrusted browser clients and expensive, non-deterministic model providers.
+      </p>
+
+      <h3>Five Non-Negotiable Backend Integration Contracts</h3>
+      <ul>
+        <li><strong>Edge BFF Proxy &amp; Zero Browser Secrets:</strong> Never expose provider API keys, system prompts, or internal RAG endpoints in frontend bundles. Route every inference request through an edge Backend-for-Frontend (such as a Cloudflare Worker) that enforces domain allowlists, session verification, and payload size bounds.</li>
+        <li><strong>Grounded Retrieval &amp; Context Injection on the Server:</strong> Build prompts, business knowledge bases, and role constraints server-side. Allowing the browser to pass arbitrary <code>messages[{role: 'system', ...}]</code> invites trivial prompt hijacking.</li>
+        <li><strong>Multi-Model Fallback &amp; Deterministic Degraded Mode:</strong> Production frontends cannot show a generic error modal whenever a primary LLM returns HTTP <code>429</code> or stalls past TTFB budgets. Implement tiered fallback chains (Primary Large Model &rarr; Fast Secondary Model &rarr; Deterministic Rule/Knowledge Engine) with telemetry headers indicating which tier served the response.</li>
+        <li><strong>Schema-Constrained Outputs &amp; Safe Tool Boundaries:</strong> Validate structured tool arguments and Generative UI payloads against Zod / JSON Schema before executing UI actions. Sensitive actions (mutations, payments, credentials) must trigger an explicit <code>approval.required</code> event or cryptographic isolation boundary rather than autonomous execution.</li>
+        <li><strong>Latency, Token &amp; Abuse Quotas:</strong> Protect unit economics using token budgets, per-domain/per-IP sliding-window quotas in Durable Objects or KV, and pre-inference question screening to reject off-topic or abusive prompts before incurring model compute.</li>
+      </ul>
+
+      <pre><code class="language-typescript">// Cloudflare Worker Edge BFF: Multi-Model Fallback + Streaming Safety Header Pattern
+export interface Env {
+  AI: Ai;
+}
+
+const MODEL_CHAIN = [
+  '@cf/meta/llama-3.3-70b-instruct-fp8-fast',
+  '@cf/meta/llama-3.1-8b-instruct',
+] as const;
+
+export async function runWithFallback(
+  env: Env,
+  systemPrompt: string,
+  userQuery: string
+): Promise&lt;{ text: string; provider: string }&gt; {
+  const safeQuery = userQuery.trim().slice(0, 1200); // Hard input token ceiling
+
+  for (const model of MODEL_CHAIN) {
+    try {
+      const res = await env.AI.run(model, {
+        messages: [
+          { role: 'system', content: systemPrompt },
+          { role: 'user', content: safeQuery },
+        ],
+        max_tokens: 700,
+        temperature: 0.3,
+      });
+      const text = typeof res?.response === 'string' ? res.response.trim() : '';
+      if (text) return { text, provider: model };
+    } catch {
+      // Try next tier in fallback chain without failing the user interaction
+    }
+  }
+
+  return {
+    text: deterministicKnowledgeFallback(safeQuery),
+    provider: 'deterministic-edge-fallback',
+  };
+}</code></pre>
+    </section>
+
+    <!-- ── Section 6 ── -->
+    <section id="section-6">
+      <h2>6. Production Case Studies: Enterprise &amp; Edge</h2>
+      <p>
+        Every pattern described above is proven across live enterprise workflows and public edge deployments:
+      </p>
+
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>System / Platform</th>
+              <th>Agentic UI &amp; Backend Pattern</th>
+              <th>Production Architectural Impact</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Citicorp Non-AEM to AEM Migration AI Agent &amp; VS Code Extension</strong></td>
+              <td>Long-running async orchestration combining offline local vector store RAG, deterministic AST codemods (<code>ts-morph</code>), live progress steps, and human-in-the-loop diff approval gates.</td>
+              <td>Slashed enterprise component migration cycle times by <strong>60%+</strong> with zero IP leakage and strict human sign-off before commit.</td>
+            </tr>
+            <tr>
+              <td><strong><a href="https://avatarsync.lets.gen.in" target="_blank" rel="noopener noreferrer">AvatarSync</a> (Real-Time 3D Web Avatars)</strong></td>
+              <td>Streaming voice + TypeScript viseme lip-sync synchronized to Three.js / React Three Fiber WebGL rendering, backed by Cloudflare Workers AI, D1, Durable Objects, question screening, and daily usage caps.</td>
+              <td>Eliminates server-side video streaming costs completely while keeping grounded AI answers interactive and quota-governed.</td>
+            </tr>
+            <tr>
+              <td><strong><a href="https://pixiformui.lets.gen.in/" target="_blank" rel="noopener noreferrer">PixiFormUI</a> MCP Integration</strong></td>
+              <td>Model Context Protocol (MCP) server enabling autonomous AI agents to prefill complex forms through typed schema events while cryptographically gating password fields out of LLM context.</td>
+              <td>Proves safe agent-UI collaboration even in strict security / zero-DOM keystroke isolation workflows.</td>
+            </tr>
+            <tr>
+              <td><strong>Portfolio Edge AI Copilot &amp; Role Matcher</strong></td>
+              <td>Cloudflare Workers Edge BFF combining Llama 3.3 multi-model fallback, deterministic knowledge retrieval, and mobile bottom-sheet / desktop drawer UX synchronized via <code>AbortController</code>.</td>
+              <td>Zero browser API keys, sub-second fallback resiliency, and smooth responsive state transitions under strict CSP.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ── Section 7 ── -->
+    <section id="section-7">
+      <h2>7. Production Verification Checklist</h2>
+      <ul>
+        <li>&#9745; <strong>Streaming Backpressure:</strong> Coalesce high-frequency token deltas via <code>requestAnimationFrame</code> so React/DOM commits stay capped at &le;60fps.</li>
+        <li>&#9745; <strong>Cooperative Cancellation:</strong> Wire UI <em>Stop</em> controls and component unmounts to <code>AbortController</code> plus an explicit backend run-cancellation endpoint.</li>
+        <li>&#9745; <strong>Durable Cursor Replay:</strong> Persist monotonic <code>seq</code> event logs server-side so tab refreshes or transient network drops resume cleanly via <code>Last-Event-ID</code>.</li>
+        <li>&#9745; <strong>Pure FSM Reducers:</strong> Replace boolean flag combinations with a typed discriminated-union event reducer and monotonic <code>seq</code> deduplication.</li>
+        <li>&#9745; <strong>Zero Client Secrets &amp; Grounded Context:</strong> Proxy all LLM calls through an Edge BFF with domain allowlists, system-prompt isolation, and schema validation.</li>
+        <li>&#9745; <strong>Graceful Degradation &amp; Cost Caps:</strong> Pair multi-model fallback chains with deterministic fallbacks, daily usage quotas, and pre-inference screening.</li>
+        <li>&#9745; <strong>Accessible Live Regions:</strong> Keep streaming tokens visually smooth while announcing completed sentences through debounced <code>aria-live="polite"</code> regions.</li>
+      </ul>
+    </section>
+
+    <!-- Author Bio Card -->
+    <div class="author-card">
+      <div class="author-avatar">RS</div>
+      <div>
+        <h3 style="margin: 0 0 0.35rem; font-size: 1.15rem;">Ravindrakumar M. Suthar</h3>
+        <p style="margin: 0; font-size: 0.9rem; color: var(--text-muted); line-height: 1.5;">
+          Senior Principal Architect &amp; Engineering Leader at Citicorp Services India Pvt. Ltd. 20+ years total engineering experience, including 13+ years architecting enterprise BFSI platforms, micro-frontends, autonomous AI migration toolchains, WebGL/Canvas platforms (AvatarSync, PixiFormUI), and WCAG 2.2 AAA accessibility systems.
+        </p>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer" role="contentinfo" style="border-top: 1px solid var(--border-subtle); padding: 3rem 0; margin-top: 4rem; background: #ffffff;">
+    <div class="container" style="max-width: 900px; margin: 0 auto; padding: 0 1.25rem; text-align: center;">
+      <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1rem;">
+        Hosted on Cloudflare Global Edge &bull; <a href="https://ravindra.lets.gen.in/" style="color: var(--brand-primary); text-decoration: none;">ravindra.lets.gen.in</a>
+      </p>
+      <div style="display: flex; justify-content: center; flex-wrap: wrap; gap: 1rem; font-size: 0.88rem;">
+        <a href="/" style="color: var(--text-secondary); text-decoration: none;">Executive Profile</a>
+        <a href="/resume" style="color: var(--text-secondary); text-decoration: none;">Workday ATS Resume</a>
+        <a href="/blog" style="color: var(--text-secondary); text-decoration: none;">Engineering Journal</a>
+        <a href="/agentic-ui-workflows" style="color: var(--text-secondary); text-decoration: none;">Agentic Task Editors</a>
+        <a href="/ai-enabled-ui-architecture" style="color: var(--text-secondary); text-decoration: none;">Scalable AI UI</a>
+        <a href="/secops-siem-soar-iam-architecture" style="color: var(--text-secondary); text-decoration: none;">SecOps &amp; IAM</a>
+        <a href="/tools" style="color: var(--text-secondary); text-decoration: none;">Developer Tools</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Reading Progress Bar
+    window.addEventListener('scroll', () => {
+      const docElem = document.documentElement;
+      const docBody = document.body;
+      const scrollTop = docElem['scrollTop'] || docBody['scrollTop'];
+      const scrollBottom = (docElem['scrollHeight'] || docBody['scrollHeight']) - window.innerHeight;
+      const scrollPercent = scrollBottom > 0 ? (scrollTop / scrollBottom) * 100 : 0;
+      const prog = document.getElementById('reading-progress');
+      if (prog) prog.style.width = scrollPercent + '%';
+    });
+  </script>
+</body>
+
+</html>

@@ -16,7 +16,7 @@
   <link rel="alternate" hreflang="x-default" href="https://ravindra.lets.gen.in/blog">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="alternate icon" href="favicon.ico">
-  <link rel="stylesheet" href="style.css?v=20261127-v1">
+  <link rel="stylesheet" href="style.css?v=20261222-v1">
 
   <!-- OpenGraph Metadata -->
   <meta property="og:title" content="Engineering Journal &amp; Architecture Guide | Ravindrakumar M. Suthar">
@@ -524,6 +524,7 @@
             Flows</a></li>
         <li><a href="#chapter-14">14. Architecting Responsive, High-Performance Web Applications: React, Angular, TypeScript &amp; The AI Multiplier</a></li>
         <li><a href="#chapter-15">15. Enterprise SecOps, Detection Engineering &amp; IAM Architecture: SIEM, SOC, SOAR, XDR &amp; Zero-Trust Defense</a></li>
+        <li><a href="#chapter-16">16. Agentic UI Patterns: Streaming Outputs, Long-Running Async Tasks, Event-Driven State &amp; Production LLM Backends</a></li>
       </ul>
     </div>
 
@@ -2239,6 +2240,79 @@ export default {
       </div>
     </article>
 
+    <!-- Chapter 16: Agentic UI Patterns: Streaming Outputs, Async Tasks, Event-Driven State & LLM Backends -->
+    <article class="journal-section">
+      <div
+        style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 0.5rem;">
+        <h2 id="chapter-16" style="margin-bottom: 0;">16. Agentic UI Patterns: Streaming Outputs, Long-Running Async Tasks, Event-Driven State &amp; Production LLM Backends</h2>
+        <a href="/streaming-async-agentic-ui" class="btn btn-sm"
+          style="background: var(--brand-primary); color: #ffffff; text-decoration: none; padding: 0.35rem 0.85rem; border-radius: 4px; font-weight: 600; font-size: 0.82rem;">
+          Read Full Architecture Whitepaper &rarr;
+        </a>
+      </div>
+      <p
+        style="font-size: 1.02rem; color: var(--text-muted); margin-top: 0.25rem; margin-bottom: 1.25rem; font-style: italic;">
+        Designing resilient web applications driven by incremental token streams, resumable multi-minute agent runs,
+        event-sourced UI state machines, and hardened Edge BFF integrations for LLM backends.
+      </p>
+
+      <p>
+        Standard web interfaces assume a synchronous 200ms request-response lifecycle: submit JSON, wait briefly behind a
+        spinner, and render the complete payload. <strong>Agentic interfaces invert every assumption of that model.</strong>
+        An LLM or autonomous workflow emits tokens at 60&ndash;150 chunks/sec, executes multi-step tool calls across
+        minutes, pauses for human approval gates, and must survive page refreshes or dropped mobile connections without
+        losing progress or triggering runaway inference spend.
+      </p>
+
+      <div class="callout-card">
+        <strong>Comprehensive Deep-Dive Whitepaper:</strong> A dedicated, production-grade architectural guide with
+        TypeScript SSE streaming clients, finite-state-machine reducers, and Cloudflare Worker BFF code is published at
+        <a href="/streaming-async-agentic-ui"
+          style="color: var(--brand-primary); font-weight: 700; text-decoration: underline;">/streaming-async-agentic-ui</a>.
+        Below is an executive summary of the architectural standards.
+      </div>
+
+      <h3>Core Architectural Pillars</h3>
+      <ul>
+        <li><strong>Streaming Model Outputs Without Render Storms:</strong> Using <code>fetch()</code> <code>POST</code>
+          with <code>ReadableStream</code> / <code>TextDecoderStream</code> SSE parsing, cooperative
+          <code>AbortController</code> cancellation, <code>requestAnimationFrame</code> token coalescing (&le;60fps
+          commits), multiplexed typed events (<code>step.update</code>, <code>tool.call</code>,
+          <code>token.delta</code>, <code>approval.required</code>), and sentence-buffered <code>aria-live="polite"</code>
+          announcements for WCAG 2.2 accessibility.</li>
+        <li><strong>Long-Running Async Tasks &amp; Cursor Replay:</strong> Decoupling task lifetime from ephemeral HTTP
+          sockets via durable run handles (Cloudflare Durable Objects / Workflows / D1). Every backend step emits a
+          monotonic integer <code>seq</code>; reconnects and tab reloads resume via <code>Last-Event-ID</code> /
+          <code>?afterSeq=</code> while <code>BroadcastChannel</code> synchronizes multiple open tabs.</li>
+        <li><strong>Event-Driven State Architecture:</strong> Replacing fragile boolean combinations with a pure
+          discriminated-union Finite State Machine reducer (<code>idle &rarr; streaming &rarr; awaiting_approval &rarr;
+          completed</code>) featuring monotonic <code>seq</code> deduplication and deterministic event-trace replay.</li>
+        <li><strong>Integrating LLM &amp; Agent Backends Into Production Frontends:</strong> Routing all requests through
+          an Edge BFF gateway with zero client secrets, server-side RAG grounding, schema-validated tool contracts (including
+          <a href="https://pixiformui.lets.gen.in/" target="_blank" rel="noopener noreferrer">PixiFormUI MCP</a> credential
+          isolation), multi-model fallback chains, and daily usage/cost caps (as deployed in Citicorp's Non-AEM to AEM
+          Migration Agent and <a href="https://avatarsync.lets.gen.in" target="_blank" rel="noopener noreferrer">AvatarSync</a>).</li>
+      </ul>
+
+      <p style="margin-top: 1.25rem;">
+        <a href="/streaming-async-agentic-ui" class="btn btn-sm btn-primary"
+          style="display: inline-flex; align-items: center; gap: 0.5rem; text-decoration: none;">
+          <span>Read Full Agentic UI Patterns &amp; LLM Integration Whitepaper &rarr;</span>
+        </a>
+      </p>
+
+      <div class="tag-strip" style="margin-top: 1.5rem;">
+        <span class="badge badge-ai">Streaming LLM UI</span>
+        <span class="badge badge-ai">Event-Driven State</span>
+        <span class="badge">ReadableStream &amp; SSE</span>
+        <span class="badge">Durable Async Tasks</span>
+        <span class="badge">Last-Event-ID Replay</span>
+        <span class="badge">Cloudflare Workers AI</span>
+        <span class="badge badge-security">Edge BFF &amp; Tool Guardrails</span>
+        <span class="badge">Model Context Protocol (MCP)</span>
+      </div>
+    </article>
+
   </main>
 
   <footer class="site-footer" role="contentinfo">
@@ -2257,6 +2331,7 @@ export default {
         <a href="/agentic-ui-workflows">Agentic UI Workflows</a>
         <a href="/high-performance-web-architecture">High-Performance &amp; Responsive Web</a>
         <a href="/secops-siem-soar-iam-architecture">SecOps &amp; IAM</a>
+        <a href="/streaming-async-agentic-ui">Streaming Agentic UI</a>
         <a href="/tools">Developer Tools</a>
         <a href="/privacy">Privacy &amp; Cookies</a>
       </div>
@@ -2313,7 +2388,7 @@ export default {
       });
     }
   </script>
-  <script src="app.js?v=20261127-v1" defer></script>
+  <script src="app.js?v=20261222-v1" defer></script>
 </body>
 
 </html>

@@ -318,6 +318,20 @@ const KNOWLEDGE_FALLBACKS = [
   - [Engineering Journal & Architecture Guide Chapter 15](https://ravindra.lets.gen.in/blog#chapter-15)`
   },
   {
+    triggers: ['streaming agentic', 'event-driven state', 'long-running async', 'llm backend', 'readablestream', 'last-event-id', 'streaming ui', 'async tasks', 'agentic ui patterns'],
+    answer: `**Agentic UI Patterns — Streaming Model Outputs, Long-Running Async Tasks, Event-Driven State & LLM Backends:**
+
+- **Core Architecture Shift**: Production agentic web frontends cannot rely on naive synchronous REST \`fetch()\` calls or scattered boolean loading flags. Responses stream over 5–20 seconds, tool chains span minutes, and connections must survive reloads and network drops.
+- **Core Architectural Pillars**:
+  1. **Streaming Model Outputs**: Typed \`POST\` + \`ReadableStream\`/\`TextDecoderStream\` SSE parsing, cooperative \`AbortController\` cancellation, \`requestAnimationFrame\` token coalescing (<=60fps commits), multiplexed events (\`step.update\`, \`tool.call\`, \`token.delta\`, \`approval.required\`), and sentence-buffered \`aria-live="polite"\` accessibility.
+  2. **Long-Running Async Tasks**: Durable run handles (Cloudflare Durable Objects / Workflows / D1) emitting monotonic \`seq\` numbers, \`Last-Event-ID\` / \`?afterSeq=\` reconnect replay, and \`BroadcastChannel\` cross-tab state mirroring.
+  3. **Event-Driven State Machines**: Pure discriminated-union FSM reducers (\`idle -> streaming -> awaiting_approval -> completed\`) with monotonic \`seq\` idempotency guards.
+  4. **Production LLM Backend Integration**: Edge BFF proxies holding secrets and RAG context off the browser, schema-validated tool boundaries (e.g. PixiFormUI MCP), multi-model fallback chains, and daily usage caps (as proven in Citicorp's Non-AEM to AEM Migration Agent and AvatarSync).
+- **Read the Comprehensive Architectural Whitepaper**:
+  - [Agentic UI Patterns & LLM Integration](https://ravindra.lets.gen.in/streaming-async-agentic-ui)
+  - [Engineering Journal & Architecture Guide Chapter 16](https://ravindra.lets.gen.in/blog#chapter-16)`
+  },
+  {
     triggers: ['castserv', 'onomastic', 'lineage', 'heritage', 'caste', 'patronymic', 'cultural identity'],
     answer: `**castserv 🇮🇳 — Stateless Onomastic Intelligence & Cultural Lineage Engine:**
 
@@ -1023,6 +1037,10 @@ Guidelines:
         url.pathname = '/secops-siem-soar-iam-architecture.html';
         assetRequest = new Request(url.toString(), request);
       }
+      if (url.pathname === '/streaming-async-agentic-ui' || url.pathname === '/event-driven-agentic-ui' || url.pathname === '/llm-frontend-integration') {
+        url.pathname = '/streaming-async-agentic-ui.html';
+        assetRequest = new Request(url.toString(), request);
+      }
 
       const response = await env.ASSETS.fetch(assetRequest);
       const contentType = response.headers.get('content-type') || '';
@@ -1054,6 +1072,9 @@ Guidelines:
         url.pathname === '/secops-architecture' ||
         url.pathname === '/siem-soc-soar' ||
         url.pathname === '/iam-architecture' ||
+        url.pathname === '/streaming-async-agentic-ui' ||
+        url.pathname === '/event-driven-agentic-ui' ||
+        url.pathname === '/llm-frontend-integration' ||
         url.pathname.endsWith('.html') ||
         url.pathname.endsWith('.pdf') ||
         url.pathname.endsWith('.docx')
