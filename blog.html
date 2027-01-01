@@ -16,7 +16,7 @@
   <link rel="alternate" hreflang="x-default" href="https://ravindra.lets.gen.in/blog">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="alternate icon" href="favicon.ico">
-  <link rel="stylesheet" href="style.css?v=20261222-v1">
+  <link rel="stylesheet" href="style.css?v=20270101-v3">
 
   <!-- OpenGraph Metadata -->
   <meta property="og:title" content="Engineering Journal &amp; Architecture Guide | Ravindrakumar M. Suthar">
@@ -576,50 +576,74 @@
         directly to verifiable production releases:
       </p>
 
-      <div class="code-container">
-        <div class="code-header">
-          <span class="code-title">Systems Topology: Enterprise AI-First Frontend Engineering Pipeline</span>
-          <button class="code-copy-btn" onclick="copyCode(this)">Copy Diagram</button>
+      <div class="vdiag-canvas" role="region" aria-label="Enterprise AI-First Frontend Engineering Pipeline">
+        <div class="vdiag-header">
+          <span class="vdiag-title">Enterprise AI-First Frontend Engineering Pipeline</span>
+          <span class="vdiag-tag">5-Stage Operating Loop</span>
         </div>
-        <pre class="arch-diagram"><code>┌─────────────────────────────────────────────────────────────────────────────────────────┐
-│                       1. CONTEXT ENGINEERING &amp; ENTERPRISE RAG GROUNDING                 │
-│  ┌───────────────────────┐  ┌──────────────────────┐  ┌──────────────────────────────┐  │
-│  │ .copilot-instructions │  │ W3C Design Tokens    │  │ Angular Signals &amp; Standalone │  │
-│  │ Repository Context    │  │ JSON DTCG Spec       │  │ Strict Type Contracts        │  │
-│  └───────────┬───────────┘  └──────────┬───────────┘  └──────────────┬───────────────┘  │
-└──────────────┼─────────────────────────┼─────────────────────────────┼──────────────────┘
-               ▼                         ▼                             ▼
-┌─────────────────────────────────────────────────────────────────────────────────────────┐
-│                       2. DEVELOPER IDE &amp; AUTONOMOUS AGENT ORCHESTRATION                 │
-│  ┌────────────────────────────────────────┐  ┌───────────────────────────────────────┐  │
-│  │ GitHub Copilot / Cursor IDE Workspace  │  │ Devin AI / Antigravity Agents         │  │
-│  │ Context-Aware Scaffolding (~35% saved) │  │ Autonomous Multi-File Refactoring     │  │
-│  └───────────────────┬────────────────────┘  └───────────────────┬───────────────────┘  │
-└──────────────────────┼───────────────────────────────────────────┼──────────────────────┘
-                       ▼                                           ▼
-┌─────────────────────────────────────────────────────────────────────────────────────────┐
-│                       3. DETERMINISTIC AST CODEMOD ENGINE (Zero-Hallucination)          │
-│  ┌───────────────────────────────────────────────────────────────────────────────────┐  │
-│  │ ts-morph / @angular/cdk/schematics / Babel AST Compiler Engine                    │  │
-│  │ Structural Directive Migration (*ngIf/*ngFor ➔ @if/@for) &amp; BehaviorSubject ➔ Signal│  │
-│  └───────────────────────────────────────────┬───────────────────────────────────────┘  │
-└──────────────────────────────────────────────┼──────────────────────────────────────────┘
-                                               ▼
-┌─────────────────────────────────────────────────────────────────────────────────────────┐
-│                       4. CI/CD AI QUALITY GATES &amp; AUTOMATED PULL REQUEST REVIEW         │
-│  ┌───────────────────────────┐  ┌──────────────────────────┐  ┌──────────────────────┐  │
-│  │ WCAG 2.2 AAA Audit Bot    │  │ BFSI Security &amp; OWASP    │  │ CWV Performance Gate │  │
-│  │ Focus traps, ARIA, Labels │  │ innerHTML, CSP, iFrames  │  │ INP &lt; 200ms, LCP &lt; 1.2s│  │
-│  └─────────────┬─────────────┘  └────────────┬─────────────┘  └──────────┬───────────┘  │
-└────────────────┼─────────────────────────────┼───────────────────────────┼──────────────┘
-                 ▼                             ▼                           ▼
-┌─────────────────────────────────────────────────────────────────────────────────────────┐
-│                       5. PRODUCTION OBSERVABILITY &amp; CONVERSATIONAL TELEMETRY            │
-│  ┌───────────────────────────────────────────────────────────────────────────────────┐  │
-│  │ Cloudflare Edge / OpenTelemetry / Sentry Spans Ingestion                          │  │
-│  │ Conversational APM: Natural Language Root-Cause Analysis for INP / Memory Leaks   │  │
-│  └───────────────────────────────────────────────────────────────────────────────────┘  │
-└─────────────────────────────────────────────────────────────────────────────────────────┘</code></pre>
+
+        <div class="vdiag-layer">
+          <div class="vdiag-layer-head">
+            <h4>1. Context Engineering &amp; Enterprise RAG Grounding</h4>
+            <span class="vdiag-tag">Grounding</span>
+          </div>
+          <div class="vdiag-row">
+            <div class="vdiag-node"><strong><code>.copilot-instructions</code></strong><span>Repository Rules &amp; Context</span></div>
+            <div class="vdiag-node"><strong>W3C Design Tokens</strong><span>JSON DTCG Spec Grounding</span></div>
+            <div class="vdiag-node"><strong>Angular Signals &amp; Standalone</strong><span>Strict Type Contracts</span></div>
+          </div>
+        </div>
+
+        <div class="vdiag-arrow">&darr; IDE Prompt Context Injection &darr;</div>
+
+        <div class="vdiag-layer purple">
+          <div class="vdiag-layer-head">
+            <h4>2. Developer IDE &amp; Autonomous Agent Orchestration</h4>
+            <span class="vdiag-tag purple">35%+ Effort Saved</span>
+          </div>
+          <div class="vdiag-row-2">
+            <div class="vdiag-node"><strong>GitHub Copilot / Cursor IDE</strong><span>Context-Aware Scaffolding (~35% effort saved)</span></div>
+            <div class="vdiag-node"><strong>Devin AI / Antigravity Agents</strong><span>Autonomous Multi-File Refactoring</span></div>
+          </div>
+        </div>
+
+        <div class="vdiag-arrow">&darr; Deterministic Structural Execution &darr;</div>
+
+        <div class="vdiag-layer amber">
+          <div class="vdiag-layer-head">
+            <h4>3. Deterministic AST Codemod Engine</h4>
+            <span class="vdiag-tag amber">Zero Hallucination</span>
+          </div>
+          <div class="vdiag-note warn" style="margin:0;">
+            <strong>ts-morph / @angular/cdk/schematics / Babel AST Engine:</strong> Structural directive migrations (<code>*ngIf/*ngFor</code> &rarr; <code>@if/@for</code>) &amp; <code>BehaviorSubject</code> &rarr; <code>Signal</code> transforms.
+          </div>
+        </div>
+
+        <div class="vdiag-arrow">&darr; Automated Pull Request Verification &darr;</div>
+
+        <div class="vdiag-layer emerald">
+          <div class="vdiag-layer-head">
+            <h4>4. CI/CD AI Quality Gates &amp; Automated PR Review</h4>
+            <span class="vdiag-tag emerald">Mandatory Gates</span>
+          </div>
+          <div class="vdiag-row">
+            <div class="vdiag-node emerald-tint"><strong>WCAG 2.2 AAA Audit Bot</strong><span>Focus traps, ARIA &amp; Labels</span></div>
+            <div class="vdiag-node emerald-tint"><strong>BFSI Security &amp; OWASP</strong><span>Checks <code>innerHTML</code>, CSP &amp; iFrames</span></div>
+            <div class="vdiag-node emerald-tint"><strong>CWV Performance Gate</strong><span>INP &lt; 200ms &amp; LCP &lt; 1.2s</span></div>
+          </div>
+        </div>
+
+        <div class="vdiag-arrow">&darr; Live Production Feedback Loop &darr;</div>
+
+        <div class="vdiag-layer slate">
+          <div class="vdiag-layer-head">
+            <h4>5. Production Observability &amp; Conversational Telemetry</h4>
+            <span class="vdiag-tag slate">Cloudflare Edge + OTel</span>
+          </div>
+          <div class="vdiag-note" style="margin:0;">
+            <strong>Cloudflare Edge / OpenTelemetry / Sentry Spans:</strong> Conversational APM for natural-language root-cause analysis of INP spikes &amp; memory leaks.
+          </div>
+        </div>
       </div>
 
       <h3>The 5 Strategic Dimensions of AI-First Frontend Leadership</h3>
@@ -1501,29 +1525,40 @@ export async function enforceEnterpriseAngularStandards(sourceGlobs: string[]): 
           (AST)</strong> assembly line:
       </p>
 
-      <div class="code-container">
-        <div class="code-header">
-          <span class="code-title">Architecture Flow: The 6-Stage AST Compiler Assembly Line</span>
-          <button class="code-copy-btn" onclick="copyCode(this)">Copy Diagram</button>
+      <div class="vdiag-canvas" role="region" aria-label="The 6-Stage AST Compiler Assembly Line">
+        <div class="vdiag-header">
+          <span class="vdiag-title">Architecture Flow: The 6-Stage AST Compiler Assembly Line</span>
+          <span class="vdiag-tag">Compiler Pipeline</span>
         </div>
-        <pre class="arch-diagram"><code>[ Raw Source File (.ts / .tsx) ]
-               │
-               ▼  1. Lexing / Tokenizing (Nanosecond per character)
-[ Flat Token Stream: 'const', 'total', ':', 'number', '=', 'price', '*', '2', ';' ]
-               │
-               ▼  2. Syntactic Parsing (Constructing hierarchical tree)
-[ Abstract Syntax Tree (AST) ] (10,000 to 100,000+ objects per file)
-               │
-       ┌───────┴───────────────────────┬───────────────────────┐
-       ▼                               ▼                       ▼
-  3. Type Resolution              4. Linting Rules       5. AST Transformations
-  (Symbol tables, scopes,         (Traverse &amp; inspect    (Strip types, compile JSX,
-   cross-file references)          for security/code)     shorten identifiers)
-       │                               │                       │
-       └───────┬───────────────────────┴───────────────────────┘
-               │
-               ▼  6. Code Generation &amp; Source Maps
-[ Final Minified ECMAScript + Column-Accurate .map Files ]</code></pre>
+
+        <div class="vdiag-layer">
+          <div class="vdiag-row-2">
+            <div class="vdiag-node"><strong>Input: Raw Source File (<code>.ts</code> / <code>.tsx</code>)</strong><span>Unparsed source text characters</span></div>
+            <div class="vdiag-node blue-tint"><strong>1. Lexing / Tokenizing</strong><span>Nanoseconds/char &rarr; flat token stream: <code>const</code>, <code>total</code>, <code>:</code>, <code>number</code>...</span></div>
+          </div>
+        </div>
+
+        <div class="vdiag-arrow">&darr; 2. Syntactic Parsing &darr;</div>
+
+        <div class="vdiag-layer purple">
+          <div class="vdiag-layer-head">
+            <h4>Abstract Syntax Tree (AST)</h4>
+            <span class="vdiag-tag purple">10,000&ndash;100,000+ Nodes / File</span>
+          </div>
+          <div class="vdiag-row">
+            <div class="vdiag-node"><strong>3. Type Resolution</strong><span>Symbol tables, scopes &amp; cross-file references</span></div>
+            <div class="vdiag-node"><strong>4. Linting Rules</strong><span>Traverse &amp; inspect nodes for security/bugs</span></div>
+            <div class="vdiag-node"><strong>5. AST Transformations</strong><span>Strip types, compile JSX, shorten identifiers</span></div>
+          </div>
+        </div>
+
+        <div class="vdiag-arrow">&darr; 6. Code Generation &amp; Source Maps &darr;</div>
+
+        <div class="vdiag-layer emerald">
+          <div class="vdiag-note ok" style="margin:0;">
+            <strong>Output:</strong> Final Minified ECMAScript Bundle + Column-Accurate <code>.map</code> Files
+          </div>
+        </div>
       </div>
 
       <p>
@@ -1644,26 +1679,36 @@ export async function enforceEnterpriseAngularStandards(sourceGlobs: string[]): 
           Isolates</strong>:
       </p>
 
-      <div class="code-container">
-        <div class="code-header">
-          <span class="code-title">Concurrency Architecture: Node.js Isolated Heaps vs. Shared Memory</span>
-          <button class="code-copy-btn" onclick="copyCode(this)">Copy Diagram</button>
+      <div class="vdiag-canvas" role="region" aria-label="Node.js Isolated Heaps vs Shared Memory Architecture">
+        <div class="vdiag-header">
+          <span class="vdiag-title">Concurrency Bottleneck: Node.js Isolated Worker Heaps</span>
+          <span class="vdiag-tag red">IPC Overhead</span>
         </div>
-        <pre class="arch-diagram"><code>Node.js Worker Architecture (Isolated Heaps)
-┌─────────────────────────────────┐     ┌─────────────────────────────────┐
-│     Main Thread (Isolate 1)     │     │    Worker Thread (Isolate 2)    │
-│  ┌───────────────────────────┐  │     │  ┌───────────────────────────┐  │
-│  │ Private Heap / GC         │  │     │  │ Private Heap / GC         │  │
-│  │ [AST Graph of 50k nodes]  │  │     │  │                           │  │
-│  └─────────────┬─────────────┘  │     │  └─────────────▲─────────────┘  │
-└────────────────┼────────────────┘     └────────────────┼────────────────┘
-                 │                                       │
-                 │ postMessage(ast)                      │
-                 ▼                                       │
-       [ Structured Clone Algorithm ] ───────────────────┘
-       (Deep-serializes entire AST into raw bytes,
-        then deserializes brand-new objects on thread 2)
-       ⚠️ Cost of serialization &gt; cost of single-threaded parsing!</code></pre>
+
+        <div class="vdiag-row-2">
+          <div class="vdiag-layer">
+            <div class="vdiag-layer-head">
+              <h4>Main Thread (Isolate 1)</h4>
+              <span class="vdiag-tag">Private Heap / GC</span>
+            </div>
+            <div class="vdiag-node"><strong>AST Graph (50k+ JS Objects)</strong><span>Allocated solely inside Isolate 1 memory; unreachable by Worker 2.</span></div>
+          </div>
+          <div class="vdiag-layer purple">
+            <div class="vdiag-layer-head">
+              <h4>Worker Thread (Isolate 2)</h4>
+              <span class="vdiag-tag purple">Private Heap / GC</span>
+            </div>
+            <div class="vdiag-node"><strong>Isolated Empty Memory</strong><span>Must allocate brand-new duplicate AST objects upon arrival.</span></div>
+          </div>
+        </div>
+
+        <div class="vdiag-arrow">&darr; <code>worker.postMessage(ast)</code> triggers Structured Clone Serialization &darr;</div>
+
+        <div class="vdiag-layer red">
+          <div class="vdiag-note warn" style="margin:0;">
+            <strong>&#9888;&#65039; Performance Bottleneck:</strong> The Structured Clone algorithm deep-serializes the entire 50k-node AST into raw bytes and deserializes brand-new objects on Thread 2. <strong>Serialization cost exceeds single-threaded parsing!</strong>
+          </div>
+        </div>
       </div>
 
       <p>

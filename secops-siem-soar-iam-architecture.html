@@ -14,7 +14,7 @@
   <link rel="canonical" href="https://ravindra.lets.gen.in/secops-siem-soar-iam-architecture">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="alternate icon" href="favicon.ico">
-  <link rel="stylesheet" href="style.css?v=20261127-v1">
+  <link rel="stylesheet" href="style.css?v=20270101-v3">
 
   <!-- OpenGraph Metadata -->
   <meta property="og:title"
@@ -666,45 +666,77 @@
       </div>
 
       <h3>Architectural Defense Flow Diagram</h3>
-      <pre><code>+---------------------------------------------------------------------------------------------------+
-|                                  ENTERPRISE SEC-OPS TELEMETRY FLOW                                |
-+---------------------------------------------------------------------------------------------------+
-                                                                                                    
- [User Browser / Client]                                                                            
-    |-- Typed Input -> Zero-DOM Keystroke Protection (PixiFormUI)                                   
-    |-- DOM State Mutation -> StateGuard.js (DOM Property Sealing)                                  
-    |-- Script Violations -> CSP Report-To API (/api/csp-report)                                    
-    v                                                                                               
- [Cloudflare Edge / V8 Isolates]                                                                    
-    |-- Dynamic Cryptographic Nonces (EdgeNonce < 1.5ms)                                            
-    |-- Layer 7 Advanced WAF & Behavioral Rate Limiting                                             
-    |-- Client Fingerprinting (JA3 / JA4 Hashes & ASN Velocity)                                     
-    v                                                                                               
- [Network Firewalls & IDS/IPS]                                                                      
-    |-- Deep Packet Inspection (Suricata / Snort DPI)                                               
-    |-- Malformed Protocol & Request Smuggling Suppression                                          
-    v                                                                                               
- [Kubernetes Workloads & EDR/XDR]                                                                   
-    |-- CrowdStrike / eBPF Kernel Probes                                                            
-    |-- OpenTelemetry Distributed Traces (W3C TraceContext)                                        
-    |-- Service Mesh Mutual TLS (mTLS) Enforced                                                     
-    +--------------------------------+--------------------------------+                             
-                                     | Event Streams (Kafka)                                        
-                                     v                                                              
-                     [Enterprise SIEM Normalization]                                                
-                     (Splunk / Sentinel / OCSF Schema)                                              
-                                     |                                                              
-                         Threat Correlation Trigger                                                 
-                                     v                                                              
-                     [SOAR Automated Response Playbook]                                             
-                     (Cortex XSOAR / Sub-second Edge Action)                                        
-                                     |                                                              
-            +------------------------+------------------------+                                     
-            | Revoke OAuth Tokens    | Push Dynamic WAF Block | Create SOC Incident                 
-            | via IAM / Redis API    | to Cloudflare Edge API | Ticket with Forensics               
-            v                        v                        v                                     
-     [Zero-Trust IAM]        [Edge Quarantine]          [SOC Triage Tier 2]                         
-</code></pre>
+      <div class="vdiag-canvas" role="region" aria-label="Enterprise SecOps Telemetry and SOAR Defense Flow">
+        <div class="vdiag-header">
+          <span class="vdiag-title">Enterprise SecOps Telemetry &amp; Automated SOAR Defense Flow</span>
+          <span class="vdiag-tag">Zero-Trust Pipeline</span>
+        </div>
+
+        <div class="vdiag-layer">
+          <div class="vdiag-layer-head">
+            <h4>1. User Browser / Client Plane</h4>
+            <span class="vdiag-tag">Client Integrity</span>
+          </div>
+          <div class="vdiag-row">
+            <div class="vdiag-node"><strong>Typed Input</strong><span>Zero-DOM Keystroke Isolation (PixiFormUI)</span></div>
+            <div class="vdiag-node"><strong>DOM State Integrity</strong><span><code>StateGuard.js</code> Property Sealing</span></div>
+            <div class="vdiag-node"><strong>Script Violations</strong><span>CSP Report-To API (<code>/api/csp-report</code>)</span></div>
+          </div>
+        </div>
+
+        <div class="vdiag-arrow">&darr; Edge Inspection &amp; Fingerprinting &darr;</div>
+
+        <div class="vdiag-layer purple">
+          <div class="vdiag-layer-head">
+            <h4>2. Cloudflare Edge &amp; V8 Isolates</h4>
+            <span class="vdiag-tag purple">Layer 7 Shield</span>
+          </div>
+          <div class="vdiag-row">
+            <div class="vdiag-node"><strong>Dynamic Cryptographic Nonces</strong><span><code>EdgeNonce</code> (&lt; 1.5ms overhead)</span></div>
+            <div class="vdiag-node"><strong>Layer 7 WAF</strong><span>Behavioral Rate Limiting</span></div>
+            <div class="vdiag-node"><strong>Client Fingerprinting</strong><span>JA3 / JA4 Hashes &amp; ASN Velocity</span></div>
+          </div>
+        </div>
+
+        <div class="vdiag-arrow">&darr; Packet &amp; Kernel Telemetry Ingestion &darr;</div>
+
+        <div class="vdiag-row-2">
+          <div class="vdiag-layer slate">
+            <div class="vdiag-layer-head">
+              <h4>3A. Network Firewalls &amp; IDS/IPS</h4>
+              <span class="vdiag-tag slate">Network</span>
+            </div>
+            <ul class="vdiag-list">
+              <li>Deep Packet Inspection (Suricata / Snort DPI)</li>
+              <li>Malformed Protocol &amp; Smuggling Suppression</li>
+            </ul>
+          </div>
+          <div class="vdiag-layer slate">
+            <div class="vdiag-layer-head">
+              <h4>3B. Kubernetes Workloads &amp; EDR/XDR</h4>
+              <span class="vdiag-tag slate">Host &amp; Mesh</span>
+            </div>
+            <ul class="vdiag-list">
+              <li>CrowdStrike / eBPF Kernel Probes</li>
+              <li>OpenTelemetry W3C TraceContext + Service Mesh mTLS</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="vdiag-arrow">&darr; Event Streams (Kafka) &rarr; Enterprise SIEM Normalization (Splunk / Sentinel / OCSF) &rarr; Threat Trigger &darr;</div>
+
+        <div class="vdiag-layer red">
+          <div class="vdiag-layer-head">
+            <h4>4. SOAR Automated Response Playbook (Cortex XSOAR &bull; Sub-Second Action)</h4>
+            <span class="vdiag-tag red">Automated Containment</span>
+          </div>
+          <div class="vdiag-row">
+            <div class="vdiag-node red-tint"><strong>Revoke OAuth Tokens</strong><span>Via IAM / Redis Session API &rarr; Zero-Trust IAM</span></div>
+            <div class="vdiag-node amber-tint"><strong>Push Dynamic WAF Block</strong><span>Via Cloudflare Edge API &rarr; Edge Quarantine</span></div>
+            <div class="vdiag-node blue-tint"><strong>Create Incident Ticket</strong><span>Enriched Forensics &rarr; SOC Triage Tier 2</span></div>
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- ── Section 2 ── -->

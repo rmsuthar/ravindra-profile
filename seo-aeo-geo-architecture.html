@@ -14,7 +14,7 @@
   <link rel="canonical" href="https://ravindra.lets.gen.in/seo-aeo-geo-architecture">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="alternate icon" href="favicon.ico">
-  <link rel="stylesheet" href="style.css?v=20261114-v1">
+  <link rel="stylesheet" href="style.css?v=20270101-v3">
 
   <!-- OpenGraph Metadata -->
   <meta property="og:title"
@@ -783,28 +783,50 @@
 
       <h3>Architectural Ingestion Pipelines: Indexing vs. Answering vs. Synthesis</h3>
 
-      <div class="code-container">
-        <div class="code-header">
-          <span class="code-title">Systems Topology &bull; SEO vs. AEO vs. GEO Ingestion Flow</span>
-          <button class="code-copy-btn" onclick="copyCode(this)">Copy Topology</button>
+      <div class="vdiag-canvas" role="region" aria-label="The 3 Eras of Web Discoverability Flow">
+        <div class="vdiag-header">
+          <span class="vdiag-title">The 3 Eras of Web Discoverability &amp; Ingestion Flow</span>
+          <span class="vdiag-tag">SEO &rarr; AEO &rarr; GEO</span>
         </div>
-        <pre class="arch-diagram">
-+---------------------------------------------------------------------------------------------------+
-|                                 THE 3 ERAS OF WEB DISCOVERABILITY                                 |
-+---------------------------------------------------------------------------------------------------+
 
-[ERA 1: TRADITIONAL SEO]
-   Crawler (Googlebot) ----&gt; Raw HTML/DOM ----&gt; Tokenizer ----&gt; Inverted Index ----&gt; 10 Blue Links
+        <div class="vdiag-layer">
+          <div class="vdiag-layer-head">
+            <h4>Era 1: Traditional Technical SEO</h4>
+            <span class="vdiag-tag">10 Blue Links</span>
+          </div>
+          <div class="vdiag-row">
+            <div class="vdiag-node"><strong>1. Crawler</strong><span>Googlebot / Bingbot</span></div>
+            <div class="vdiag-node"><strong>2. Raw HTML/DOM</strong><span>Semantic Tags &amp; CWV</span></div>
+            <div class="vdiag-node"><strong>3. Tokenizer &amp; Index</strong><span>Inverted Keyword Index</span></div>
+            <div class="vdiag-node blue-tint"><strong>Outcome</strong><span>Ranked Search Results</span></div>
+          </div>
+        </div>
 
-[ERA 2: ANSWER ENGINE OPTIMIZATION (AEO)]
-   Extractive Bot      ----&gt; Schema.org Graph  ----&gt; Entity Disambiguation ----&gt; Direct Zero-Click
-   (Perplexity, SGE)          Inverted-Pyramid         Knowledge Nodes (sameAs)      Answer Snippets
+        <div class="vdiag-layer purple">
+          <div class="vdiag-layer-head">
+            <h4>Era 2: Answer Engine Optimization (AEO)</h4>
+            <span class="vdiag-tag purple">Direct Snippets</span>
+          </div>
+          <div class="vdiag-row">
+            <div class="vdiag-node"><strong>1. Extractive Bot</strong><span>Perplexity, Google SGE</span></div>
+            <div class="vdiag-node"><strong>2. Schema.org Graph</strong><span>Inverted-Pyramid Prose</span></div>
+            <div class="vdiag-node"><strong>3. Entity Disambiguation</strong><span>Knowledge Nodes (<code>sameAs</code>)</span></div>
+            <div class="vdiag-node purple-tint"><strong>Outcome</strong><span>Direct Zero-Click Answers</span></div>
+          </div>
+        </div>
 
-[ERA 3: GENERATIVE ENGINE OPTIMIZATION (GEO)]
-   AI Agent            ----&gt; llms.txt &amp;        ----&gt; Token-Budgeted RAG    ----&gt; Multi-Hop AI
-   (ClaudeBot, GPTBot)       High-Density Data         Vector Embeddings             Synthesis &amp; Citation
-+---------------------------------------------------------------------------------------------------+
-        </pre>
+        <div class="vdiag-layer emerald">
+          <div class="vdiag-layer-head">
+            <h4>Era 3: Generative Engine Optimization (GEO)</h4>
+            <span class="vdiag-tag emerald">LLM Synthesis</span>
+          </div>
+          <div class="vdiag-row">
+            <div class="vdiag-node"><strong>1. AI Agent</strong><span>ClaudeBot, GPTBot, Gemini</span></div>
+            <div class="vdiag-node"><strong>2. <code>llms.txt</code> &amp; Facts</strong><span>High-Density Benchmarks</span></div>
+            <div class="vdiag-node"><strong>3. Token-Budgeted RAG</strong><span>Vector Embeddings</span></div>
+            <div class="vdiag-node emerald-tint"><strong>Outcome</strong><span>Multi-Hop AI Citations</span></div>
+          </div>
+        </div>
       </div>
 
       <h3>Comparative Architectural Matrix</h3>
@@ -1177,42 +1199,53 @@ export async function handleCrawlerRequest(request, env, ctx) {
         simultaneously:
       </p>
 
-      <div class="code-container">
-        <div class="code-header">
-          <span class="code-title">Production Edge Topology &bull; Multi-Model Discovery &amp; Nonce Streaming</span>
-          <button class="code-copy-btn" onclick="copyCode(this)">Copy Topology</button>
+      <div class="vdiag-canvas" role="region" aria-label="EdgeNonce Enterprise Cloudflare Edge Multi-Bot Architecture">
+        <div class="vdiag-header">
+          <span class="vdiag-title">EdgeNonce Enterprise Cloudflare Edge Discovery &amp; Nonce Architecture</span>
+          <span class="vdiag-tag">330+ Global PoPs</span>
         </div>
-        <pre class="arch-diagram">
-+----------------------------------------------------------------------------------------------------+
-|                         EDGENONCE ENTERPRISE CLOUDFLARE EDGE ARCHITECTURE                          |
-+----------------------------------------------------------------------------------------------------+
-                                      |
-                      [Incoming Request from Client or Bot]
-                                      |
-                                      v
-                      +-------------------------------+
-                      |   Cloudflare Global Edge PoP  |
-                      |   (330+ Cities Worldwide)     |
-                      +---------------+---------------+
-                                      |
-       +------------------------------+------------------------------+
-       |                              |                              |
-[Standard User / Browser]     [Search Crawler]               [AI / LLM Bot]
-       |                              |                              |
-       v                              v                              v
-HTML + 128-bit Nonce          Canonical Indexation           Clean Markdown (/llms.txt)
-Streamed via HTMLRewriter     XML Sitemap / ETag 304         Direct Vector Ingestion
-(&lt; 1.5ms overhead)            (Lighthouse SEO 100/100)       (Top-Tier Citations)
-       |                              |                              |
-       +------------------------------+------------------------------+
-                                      |
-                                      v
-                      +-------------------------------+
-                      |  100% Cached Origin Assets    |
-                      |  (AEM Dispatcher / Varnish)   |
-                      +-------------------------------+
-+----------------------------------------------------------------------------------------------------+
-        </pre>
+
+        <div class="vdiag-layer">
+          <div class="vdiag-layer-head">
+            <h4>1. Cloudflare Global Edge PoP (Incoming Client or Bot Request)</h4>
+            <span class="vdiag-tag">Zero-Origin Wait</span>
+          </div>
+          <p style="margin:0; font-size:0.84rem; color:#334155;">Inspects <code>User-Agent</code>, path, and TLS fingerprint across 330+ cities before routing to the optimal response pipeline.</p>
+        </div>
+
+        <div class="vdiag-arrow">&darr; Multi-Path Edge Classification &darr;</div>
+
+        <div class="vdiag-row">
+          <div class="vdiag-layer">
+            <div class="vdiag-layer-head">
+              <h4>Standard Browser</h4>
+              <span class="vdiag-tag">Human</span>
+            </div>
+            <p style="margin:0; font-size:0.83rem; color:#334155;">HTML + unique 128-bit Nonce streamed via <code>HTMLRewriter</code> (&lt; 1.5ms overhead).</p>
+          </div>
+          <div class="vdiag-layer purple">
+            <div class="vdiag-layer-head">
+              <h4>Search Crawler</h4>
+              <span class="vdiag-tag purple">SEO</span>
+            </div>
+            <p style="margin:0; font-size:0.83rem; color:#334155;">Canonical indexation, XML Sitemap &amp; ETag <code>304</code> (Lighthouse SEO 100/100).</p>
+          </div>
+          <div class="vdiag-layer emerald">
+            <div class="vdiag-layer-head">
+              <h4>AI / LLM Bot</h4>
+              <span class="vdiag-tag emerald">GEO</span>
+            </div>
+            <p style="margin:0; font-size:0.83rem; color:#334155;">Clean Markdown (<code>/llms.txt</code>) for zero-bloat vector ingestion &amp; top citations.</p>
+          </div>
+        </div>
+
+        <div class="vdiag-arrow">&darr; Upstream Shielding &darr;</div>
+
+        <div class="vdiag-layer slate">
+          <div class="vdiag-note ok" style="margin:0;">
+            <strong>2. 100% Cached Origin Assets (AEM Dispatcher / Varnish):</strong> Zero origin cache-key fragmentation—HTML remains cacheable because nonces are injected exclusively at the edge.
+          </div>
+        </div>
       </div>
 
       <h3>Multi-Bot Governance via <code>robots.txt</code></h3>

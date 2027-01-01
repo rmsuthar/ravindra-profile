@@ -15,7 +15,7 @@
   <link rel="canonical" href="https://ravindra.lets.gen.in/agentic-ui-workflows">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="alternate icon" href="favicon.ico">
-  <link rel="stylesheet" href="style.css?v=20261114-v1">
+  <link rel="stylesheet" href="style.css?v=20270101-v3">
 
   <!-- OpenGraph Metadata -->
   <meta property="og:title"
@@ -721,33 +721,69 @@
             gates (schema validation, type checks, linting) and explicit human-in-the-loop (HITL) review approval.</li>
         </ul>
 
-        <div class="code-container">
-          <div class="code-header">
-            <span class="code-title">Systems Topology: Dual-State Human-Agent Task Workspace</span>
-            <button class="code-copy-btn" onclick="copyCode(this)">Copy Topology</button>
+        <div class="vdiag-canvas" role="region" aria-label="Agentic Task Editor and Review Workspace Dual-State Topology">
+          <div class="vdiag-header">
+            <span class="vdiag-title">Agentic Task Editor &amp; Review Workspace Topology</span>
+            <span class="vdiag-tag">Dual-State Architecture</span>
           </div>
-          <pre class="arch-diagram"><code>┌─────────────────────────────────────────────────────────────────────────────────────────┐
-│                        AGENTIC TASK EDITOR &amp; REVIEW WORKSPACE                           │
-│                                                                                         │
-│   ┌──────────────────────────┐    SSE Stream     ┌──────────────────────────────────┐   │
-│   │ Autonomous Agent Runtime │ ────────────────&gt; │ Provisional State (Speculative)  │   │
-│   │ (Tool Invocation &amp; Plan) │                   │ • Streaming AST Diff Tree        │   │
-│   └─────────────┬────────────┘                   │ • Visual Add/Remove Overlays     │   │
-│                 │                                │ • Subtask Dependency DAG         │   │
-│                 │                                └────────────────┬─────────────────┘   │
-│                 ▼                                                 ▼                     │
-│   ┌──────────────────────────┐      Interactive       ┌─────────────────────────────┐   │
-│   │ Multi-Actor CRDT Engine  │ &lt;────────────────────&gt; │ Real-Time Review Flow       │   │
-│   │ (Yjs / Automerge Sync)   │   Inline Annotations   │ • Propose &rarr; Verify &rarr; Commit  │   │
-│   └─────────────┬────────────┘                        │ • Fast Keyboard Shortcuts   │   │
-│                 │                                     └───────────┬─────────────────┘   │
-│                 ▼                                                 ▼                     │
-│   ┌─────────────────────────────────────────────────────────────────────────────────┐   │
-│   │ Canonical Committed State (React 19 Server Actions &amp; Optimistic Rollback)        │   │
-│   │ • Schema-Validated Zod Entities    • WCAG 2.2 AAA Live Announcements            │   │
-│   │ • Persistent Cloudflare KV / SQL   • 100% Invariant Security &amp; Audit Trail      │   │
-│   └─────────────────────────────────────────────────────────────────────────────────┘   │
-└─────────────────────────────────────────────────────────────────────────────────────────┘</code></pre>
+
+          <div class="vdiag-row-2">
+            <div class="vdiag-layer">
+              <div class="vdiag-layer-head">
+                <h4>Autonomous Agent Runtime</h4>
+                <span class="vdiag-tag">SSE Producer</span>
+              </div>
+              <p style="margin:0; font-size:0.84rem; color:#334155;">Tool Invocation, Code Analysis &amp; Multi-Step Execution Plan streaming via Server-Sent Events.</p>
+            </div>
+            <div class="vdiag-layer purple">
+              <div class="vdiag-layer-head">
+                <h4>Provisional State (Speculative)</h4>
+                <span class="vdiag-tag purple">Uncommitted</span>
+              </div>
+              <ul class="vdiag-list">
+                <li>Streaming AST Diff Tree</li>
+                <li>Visual Add / Remove Overlays</li>
+                <li>Subtask Dependency DAG</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="vdiag-arrow">&darr; Multi-Actor Sync &amp; Inline Review Flow &darr;</div>
+
+          <div class="vdiag-row-2">
+            <div class="vdiag-layer amber">
+              <div class="vdiag-layer-head">
+                <h4>Multi-Actor CRDT Engine</h4>
+                <span class="vdiag-tag amber">Yjs / Automerge</span>
+              </div>
+              <p style="margin:0; font-size:0.84rem; color:#334155;">Conflict-free state synchronization for concurrent human engineers and AI sub-agents.</p>
+            </div>
+            <div class="vdiag-layer amber">
+              <div class="vdiag-layer-head">
+                <h4>Real-Time Review Flow</h4>
+                <span class="vdiag-tag amber">HITL Gate</span>
+              </div>
+              <ul class="vdiag-list">
+                <li>Propose &rarr; Verify &rarr; Commit Workflow</li>
+                <li>Inline Annotations &amp; Keyboard Shortcuts</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="vdiag-arrow">&darr; Schema-Validated Commit After Human Approval &darr;</div>
+
+          <div class="vdiag-layer emerald">
+            <div class="vdiag-layer-head">
+              <h4>Canonical Committed State (React 19 Server Actions &amp; Optimistic Rollback)</h4>
+              <span class="vdiag-tag emerald">Authoritative Source</span>
+            </div>
+            <div class="vdiag-row">
+              <div class="vdiag-node emerald-tint"><strong>Schema Validation</strong><span>Strict Zod Entities</span></div>
+              <div class="vdiag-node emerald-tint"><strong>Durable Persistence</strong><span>Cloudflare KV / SQL</span></div>
+              <div class="vdiag-node emerald-tint"><strong>WCAG 2.2 AAA A11y</strong><span>Debounced Live Announcements</span></div>
+              <div class="vdiag-node emerald-tint"><strong>Zero-Trust Audit</strong><span>100% Invariant Audit Trail</span></div>
+            </div>
+          </div>
         </div>
       </section>
 

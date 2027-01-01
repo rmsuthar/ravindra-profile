@@ -14,7 +14,7 @@
   <link rel="canonical" href="https://ravindra.lets.gen.in/ai-enabled-ui-architecture">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="alternate icon" href="favicon.ico">
-  <link rel="stylesheet" href="style.css?v=20261114-v1">
+  <link rel="stylesheet" href="style.css?v=20270101-v3">
 
   <!-- OpenGraph Metadata -->
   <meta property="og:title"
@@ -764,36 +764,69 @@
         coupled to edge delivery and runtime telemetry:
       </p>
 
-      <div class="code-container">
-        <div class="code-header">
-          <span class="code-title">Systems Topology &bull; Enterprise AI-Enabled UI Lifecycle &amp; Runtime Loop</span>
-          <button class="code-copy-btn" onclick="copyCode(this)">Copy Topology</button>
+      <div class="vdiag-canvas" role="region" aria-label="Enterprise AI-Enabled UI Architecture and Operating Loop">
+        <div class="vdiag-header">
+          <span class="vdiag-title">Enterprise AI-Enabled UI Architecture &amp; Operating Loop</span>
+          <span class="vdiag-tag">Systems Topology</span>
         </div>
-        <pre class="arch-diagram">
-+---------------------------------------------------------------------------------------------------+
-|                        ENTERPRISE AI-ENABLED UI ARCHITECTURE &amp; OPERATING LOOP                     |
-+---------------------------------------------------------------------------------------------------+
 
-[PHASE 1: RESPONSIBLE AI ENGINEERING]
-   Developer Workspace  ---&gt; RAG Design Token Context ---&gt; AST Codemod Parser ---&gt; Safe Code Emission
-   (VS Code / Copilot)       (Strict Enterprise Schema)    (Zero Direct Injection) (No PII Leakage)
-                                                                                         |
-                                                                                         v
-[PHASE 2: DETERMINISTIC CI/CD QUALITY GATES]                                    [Automated PR Bot]
-   Build Pipeline       ---&gt; Automated axe-core / Pa11y ---&gt; Bundle Budget Gate ---&gt; Core Web Vitals
-   (GitHub Actions)          (WCAG 2.2 AA/AAA Consensus)   (&lt; 150KB Critical JS)    (INP &lt; 200ms)
-                                                                                         |
-                                                                                         v
-[PHASE 3: GLOBAL EDGE &amp; STREAMING RUNTIME]                                      [Cloudflare Edge Mesh]
-   Edge Compute Workers ---&gt; Dynamic Schema Transforms ---&gt; Sub-1.5ms Nonce Stream-&gt; 100% Cache Retention
-   (330+ Global PoPs)        (HTMLRewriter V8 Streaming)   (PCI-DSS v4.0 Req 6.4.3) (Origin Shielded)
-                                                                                         |
-                                                                                         v
-[PHASE 4: ACCESSIBLE CLIENT RUNTIME]                                            [End-User Browser]
-   Leaf Signal Binding  ---&gt; Debounced aria-live Buffer-&gt; Web Worker Wasm Exec  ---&gt; 60fps Smooth UI
-   (Angular / React 19)      (No Synthesizer Stutter)      (Zero Server Storage)    (Universal Access)
-+---------------------------------------------------------------------------------------------------+
-        </pre>
+        <div class="vdiag-layer">
+          <div class="vdiag-layer-head">
+            <h4>Phase 1: Responsible AI Engineering</h4>
+            <span class="vdiag-tag">Design &amp; IDE</span>
+          </div>
+          <div class="vdiag-row">
+            <div class="vdiag-node"><strong>Developer Workspace</strong><span>VS Code &amp; Copilot Workspace</span></div>
+            <div class="vdiag-node"><strong>RAG Design Token Context</strong><span>Strict Enterprise Schema</span></div>
+            <div class="vdiag-node"><strong>AST Codemod Parser</strong><span>Zero Direct Injection</span></div>
+            <div class="vdiag-node emerald-tint"><strong>Safe Code Emission</strong><span>Zero PII Leakage</span></div>
+          </div>
+        </div>
+
+        <div class="vdiag-arrow">&darr; Automated Pull Request Bot &darr;</div>
+
+        <div class="vdiag-layer purple">
+          <div class="vdiag-layer-head">
+            <h4>Phase 2: Deterministic CI/CD Quality Gates</h4>
+            <span class="vdiag-tag purple">GitHub Actions</span>
+          </div>
+          <div class="vdiag-row">
+            <div class="vdiag-node"><strong>Build Pipeline</strong><span>Static &amp; Type Checks</span></div>
+            <div class="vdiag-node"><strong>axe-core / Pa11y Gate</strong><span>WCAG 2.2 AA/AAA Consensus</span></div>
+            <div class="vdiag-node"><strong>Bundle Budget Gate</strong><span>&lt; 150 KB Critical JS</span></div>
+            <div class="vdiag-node emerald-tint"><strong>Core Web Vitals</strong><span>INP &lt; 200ms Verified</span></div>
+          </div>
+        </div>
+
+        <div class="vdiag-arrow">&darr; Cloudflare Edge Mesh &darr;</div>
+
+        <div class="vdiag-layer amber">
+          <div class="vdiag-layer-head">
+            <h4>Phase 3: Global Edge &amp; Streaming Runtime</h4>
+            <span class="vdiag-tag amber">330+ Global PoPs</span>
+          </div>
+          <div class="vdiag-row">
+            <div class="vdiag-node"><strong>Edge Compute Workers</strong><span>Global Low-Latency Routing</span></div>
+            <div class="vdiag-node"><strong>Dynamic Schema Transforms</strong><span>HTMLRewriter V8 Streaming</span></div>
+            <div class="vdiag-node"><strong>Sub-1.5ms Nonce Stream</strong><span>PCI-DSS v4.0 Req 6.4.3</span></div>
+            <div class="vdiag-node emerald-tint"><strong>100% Cache Retention</strong><span>Origin Shielded CDN</span></div>
+          </div>
+        </div>
+
+        <div class="vdiag-arrow">&darr; End-User Browser &darr;</div>
+
+        <div class="vdiag-layer emerald">
+          <div class="vdiag-layer-head">
+            <h4>Phase 4: Accessible Client Runtime</h4>
+            <span class="vdiag-tag emerald">Universal Access</span>
+          </div>
+          <div class="vdiag-row">
+            <div class="vdiag-node"><strong>Leaf Signal Binding</strong><span>Angular / React 19</span></div>
+            <div class="vdiag-node"><strong>Debounced <code>aria-live</code></strong><span>No Screen Reader Stutter</span></div>
+            <div class="vdiag-node"><strong>Web Worker Wasm Exec</strong><span>Zero Server Data Storage</span></div>
+            <div class="vdiag-node emerald-tint"><strong>60fps Smooth UI</strong><span>Responsive Accessible UX</span></div>
+          </div>
+        </div>
       </div>
 
       <h3>Architectural Vector Comparison Matrix</h3>

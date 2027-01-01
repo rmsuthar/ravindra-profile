@@ -3107,6 +3107,170 @@ body.ai-drawer-open .ai-copilot-trigger,
   color: var(--text-secondary);
 }
 
+/* ── Unified Visual Architecture Diagrams (Replacing ASCII Charts) ─────── */
+.vdiag-canvas {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-radius: 14px;
+  padding: 1.25rem;
+  margin: 1.35rem 0 1.65rem;
+}
+
+.vdiag-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding-bottom: 0.55rem;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.vdiag-title {
+  font-size: 0.96rem;
+  font-weight: 800;
+  color: #0f172a;
+  letter-spacing: 0.01em;
+}
+
+.vdiag-tag {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+  background: #dbeafe;
+  color: #1e40af;
+}
+
+.vdiag-tag.emerald { background: #dcfce7; color: #166534; }
+.vdiag-tag.purple { background: #ede9fe; color: #5b21b6; }
+.vdiag-tag.amber { background: #fef3c7; color: #92400e; }
+.vdiag-tag.red { background: #fee2e2; color: #991b1b; }
+.vdiag-tag.slate { background: #e2e8f0; color: #334155; }
+
+.vdiag-layer {
+  background: #ffffff;
+  border: 1.5px solid #cbd5e1;
+  border-left: 4px solid #2563eb;
+  border-radius: 10px;
+  padding: 0.95rem 1.05rem;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+}
+
+.vdiag-layer.emerald { border-left-color: #10b981; }
+.vdiag-layer.purple { border-left-color: #7c3aed; }
+.vdiag-layer.amber { border-left-color: #d97706; }
+.vdiag-layer.red { border-left-color: #dc2626; }
+.vdiag-layer.slate { border-left-color: #475569; }
+
+.vdiag-layer-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 0.6rem;
+}
+
+.vdiag-layer-head h4 {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.vdiag-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  gap: 0.6rem;
+}
+
+.vdiag-row-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 0.7rem;
+}
+
+.vdiag-node {
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 0.65rem 0.8rem;
+}
+
+.vdiag-node.white { background: #ffffff; }
+.vdiag-node.blue-tint { background: #eff6ff; border-color: #bfdbfe; }
+.vdiag-node.emerald-tint { background: #ecfdf5; border-color: #a7f3d0; }
+.vdiag-node.amber-tint { background: #fffbeb; border-color: #fde68a; }
+.vdiag-node.red-tint { background: #fef2f2; border-color: #fecaca; }
+.vdiag-node.purple-tint { background: #f5f3ff; border-color: #ddd6fe; }
+
+.vdiag-node strong {
+  display: block;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 0.2rem;
+}
+
+.vdiag-node span,
+.vdiag-node p {
+  display: block;
+  margin: 0;
+  font-size: 0.81rem;
+  line-height: 1.45;
+  color: #334155;
+}
+
+.vdiag-arrow {
+  text-align: center;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #475569;
+  padding: 0.05rem 0;
+}
+
+.vdiag-list {
+  margin: 0.35rem 0 0;
+  padding-left: 1.15rem;
+  font-size: 0.83rem;
+  line-height: 1.5;
+  color: #334155;
+}
+
+.vdiag-list li {
+  margin-bottom: 0.2rem;
+}
+
+.vdiag-note {
+  border-radius: 8px;
+  padding: 0.65rem 0.85rem;
+  font-size: 0.83rem;
+  line-height: 1.45;
+  font-weight: 600;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  color: #1e3a8a;
+}
+
+.vdiag-note.warn {
+  background: #fffbeb;
+  border-color: #fde68a;
+  color: #92400e;
+}
+
+.vdiag-note.ok {
+  background: #ecfdf5;
+  border-color: #a7f3d0;
+  color: #065f46;
+}
+
 /* ── Responsive Media Queries ──────────────────────────────────────────── */
 @media screen and (max-width: 1024px) {
   .container {
@@ -3732,6 +3896,17 @@ body.ai-drawer-open .ai-copilot-trigger,
   }
   .qr-pass-card {
     padding: 1.25rem 1rem !important;
+  }
+  .vdiag-canvas {
+    padding: 0.9rem;
+    gap: 0.55rem;
+  }
+  .vdiag-layer {
+    padding: 0.8rem 0.85rem;
+  }
+  .vdiag-row,
+  .vdiag-row-2 {
+    grid-template-columns: 1fr;
   }
 }
 

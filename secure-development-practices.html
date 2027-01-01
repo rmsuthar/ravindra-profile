@@ -14,7 +14,7 @@
   <link rel="canonical" href="https://ravindra.lets.gen.in/secure-development-practices">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="alternate icon" href="favicon.ico">
-  <link rel="stylesheet" href="style.css?v=20261114-v1">
+  <link rel="stylesheet" href="style.css?v=20270101-v3">
 
   <!-- OpenGraph Metadata -->
   <meta property="og:title"
@@ -672,25 +672,47 @@
         </table>
       </div>
 
-      <pre class="arch-diagram" aria-label="Enterprise Threat Matrix Diagram">
-┌─────────────────────────────────────────────────────────────────────────────┐
-│             ENTERPRISE CLIENT-SIDE ATTACK SURFACE VS DEFENSE GATES          │
-├─────────────────────────────────────────────────────────────────────────────┤
-│  ATTACK VECTORS:                                                            │
-│  [Magecart Skimming] ──> [Compromised 3rd-Party SDK] ──> [DOM Scraping]     │
-│  [DevTools Tampering] ─> [Attribute Mutation] ─────────> [State Fraud]      │
-│  [Supply Chain Poison] > [Transitive npm Dependency] ──> [RCE in CI/CD]     │
-│                                                                             │
-│  ENTERPRISE DEFENSE GATES:                                                  │
-│  ┌───────────────────────┬─────────────────────────┬──────────────────────┐ │
-│  │ 1. Client Integrity   │ 2. Edge Nonces & CSP    │ 3. Supply Chain Gate │ │
-│  ├───────────────────────┼─────────────────────────┼──────────────────────┤ │
-│  │ • MutationObserver    │ • Dynamic 128-bit Nonce │ • Deterministic Lock │ │
-│  │ • Object.freeze()     │ • Streaming HTMLRewriter│ • Renovate / GHAS    │ │
-│  │ • StateGuard.js       │ • Trusted Types Policy  │ • CycloneDX SBOM     │ │
-│  └───────────────────────┴─────────────────────────┴──────────────────────┘ │
-└─────────────────────────────────────────────────────────────────────────────┘
-      </pre>
+      <div class="vdiag-canvas" role="region" aria-label="Enterprise Threat Matrix Diagram">
+        <div class="vdiag-header">
+          <span class="vdiag-title">Enterprise Client-Side Attack Surface vs. Defense Gates</span>
+          <span class="vdiag-tag red">Threat Model</span>
+        </div>
+
+        <div class="vdiag-layer red">
+          <div class="vdiag-layer-head">
+            <h4>Active Client-Side Attack Vectors</h4>
+            <span class="vdiag-tag red">Blast Chains</span>
+          </div>
+          <div class="vdiag-row">
+            <div class="vdiag-node red-tint"><strong>Magecart Skimming</strong><span>Compromised 3rd-Party SDK &rarr; DOM Credential Scraping</span></div>
+            <div class="vdiag-node red-tint"><strong>DevTools Tampering</strong><span>DOM Attribute Mutation &rarr; Transactional State Fraud</span></div>
+            <div class="vdiag-node red-tint"><strong>Supply Chain Poison</strong><span>Transitive npm Dependency &rarr; CI/CD RCE Execution</span></div>
+          </div>
+        </div>
+
+        <div class="vdiag-arrow">&darr; Intercepted By Zero-Trust Defense Gates &darr;</div>
+
+        <div class="vdiag-layer emerald">
+          <div class="vdiag-layer-head">
+            <h4>Three-Tier Enterprise Defense Gates</h4>
+            <span class="vdiag-tag emerald">Active Controls</span>
+          </div>
+          <div class="vdiag-row">
+            <div class="vdiag-node emerald-tint">
+              <strong>1. Client Integrity</strong>
+              <span>MutationObserver &bull; <code>Object.freeze()</code> &bull; <code>StateGuard.js</code></span>
+            </div>
+            <div class="vdiag-node emerald-tint">
+              <strong>2. Edge Nonces &amp; CSP</strong>
+              <span>Dynamic 128-bit Nonce &bull; Streaming HTMLRewriter &bull; Trusted Types Policy</span>
+            </div>
+            <div class="vdiag-node emerald-tint">
+              <strong>3. Supply Chain Gate</strong>
+              <span>Deterministic Lockfiles &bull; Renovate / GHAS &bull; CycloneDX SBOM</span>
+            </div>
+          </div>
+        </div>
+      </div>
 
       <div class="tag-strip">
         <span class="badge badge-security">PCI-DSS v4.0</span>
@@ -1368,30 +1390,59 @@ jobs:
         pipeline:
       </p>
 
-      <pre class="arch-diagram" aria-label="DevSecOps Pipeline Flow Diagram">
-┌─────────────────────────────────────────────────────────────────────────────┐
-│                    CONTINUOUS DEVSECOPS SHIFT-LEFT PIPELINE                  │
-├─────────────────────────────────────────────────────────────────────────────┤
-│ 1. Developer Machine (Pre-Commit)                                           │
-│    ├── Git Hooks (Husky) ──> Gitleaks / Secret Scanning (Zero Hardcoded Keys)│
-│    └── ESLint Security Rules ──> Block unsafe regex / prototype mutation    │
-│                                                                             │
-│ 2. Pull Request Gate (GitHub Enterprise / Actions)                          │
-│    ├── SAST Scanning (SonarQube / Checkmarx) ──> Block High/Critical Flaws  │
-│    ├── SCA Dependency Scan (Snyk / Renovate) ──> Block Unvetted CVEs        │
-│    ├── Accessibility Audit (axe-core / Lighthouse CI) ──> WCAG 2.2 AA Pass  │
-│    └── SBOM Generation (CycloneDX) ──> Immutable Audit Record               │
-│                                                                             │
-│ 3. Build & Artifact Creation                                                │
-│    ├── Deterministic Install (npm ci --ignore-scripts)                      │
-│    └── Container Image Scanning (Trivy / Prisma Cloud) ──> Zero OS Vulns    │
-│                                                                             │
-│ 4. Deployment to Edge (Cloudflare Workers / Global Edge)                    │
-│    ├── Dynamic 128-bit CSP Nonce Streaming (EdgeNonce Engine)               │
-│    ├── Runtime DOM Tamper Defense (StateGuard.js)                           │
-│    └── Security Headers: HSTS (Strict-Transport-Security), nosniff, DENY    │
-└─────────────────────────────────────────────────────────────────────────────┘
-      </pre>
+      <div class="vdiag-canvas" role="region" aria-label="Continuous DevSecOps Shift-Left Pipeline">
+        <div class="vdiag-header">
+          <span class="vdiag-title">Continuous DevSecOps Shift-Left Pipeline</span>
+          <span class="vdiag-tag emerald">4-Stage Verification</span>
+        </div>
+
+        <div class="vdiag-row-2">
+          <div class="vdiag-layer">
+            <div class="vdiag-layer-head">
+              <h4>1. Developer Machine (Pre-Commit)</h4>
+              <span class="vdiag-tag">IDE / Local</span>
+            </div>
+            <ul class="vdiag-list">
+              <li><strong>Git Hooks (Husky):</strong> Gitleaks secret scanning (zero hardcoded keys).</li>
+              <li><strong>ESLint Security Rules:</strong> Blocks unsafe regex &amp; prototype mutation.</li>
+            </ul>
+          </div>
+
+          <div class="vdiag-layer purple">
+            <div class="vdiag-layer-head">
+              <h4>2. Pull Request Gate (GHE / Actions)</h4>
+              <span class="vdiag-tag purple">PR Checks</span>
+            </div>
+            <ul class="vdiag-list">
+              <li><strong>SAST (SonarQube / Checkmarx):</strong> Blocks High/Critical flaws.</li>
+              <li><strong>SCA (Snyk / Renovate):</strong> Blocks unvetted CVEs.</li>
+              <li><strong>Accessibility (axe-core / LHCI) + CycloneDX SBOM.</strong></li>
+            </ul>
+          </div>
+
+          <div class="vdiag-layer amber">
+            <div class="vdiag-layer-head">
+              <h4>3. Build &amp; Artifact Creation</h4>
+              <span class="vdiag-tag amber">Hermetic Build</span>
+            </div>
+            <ul class="vdiag-list">
+              <li><strong>Deterministic Install:</strong> <code>npm ci --ignore-scripts</code></li>
+              <li><strong>Container Scanning:</strong> Trivy / Prisma Cloud (zero OS vulns).</li>
+            </ul>
+          </div>
+
+          <div class="vdiag-layer emerald">
+            <div class="vdiag-layer-head">
+              <h4>4. Deployment to Global Edge</h4>
+              <span class="vdiag-tag emerald">Cloudflare Workers</span>
+            </div>
+            <ul class="vdiag-list">
+              <li><strong>Dynamic 128-bit CSP Nonce Streaming:</strong> EdgeNonce Engine.</li>
+              <li><strong>Runtime Tamper Defense + Headers:</strong> <code>StateGuard.js</code>, HSTS, <code>nosniff</code>.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
 
       <p>
         By moving security audits from the quarterly penetration test phase directly into the developer's pull request

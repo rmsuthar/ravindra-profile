@@ -14,7 +14,7 @@
   <link rel="canonical" href="https://ravindra.lets.gen.in/streaming-async-agentic-ui">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="alternate icon" href="favicon.ico">
-  <link rel="stylesheet" href="style.css?v=20261223-v1">
+  <link rel="stylesheet" href="style.css?v=20270101-v3">
 
   <!-- OpenGraph Metadata -->
   <meta property="og:title"
@@ -743,30 +743,67 @@
       </div>
 
       <h3>End-to-End Agentic Streaming &amp; Durable State Topology</h3>
-      <pre><code>+-------------------------------------------------------------------------------------------------------+
-|                       PRODUCTION AGENTIC UI &amp; EVENT-DRIVEN EXECUTION TOPOLOGY                         |
-+-------------------------------------------------------------------------------------------------------+
+      <div class="vdiag-canvas" role="region" aria-label="Production Agentic UI and Event-Driven Execution Topology">
+        <div class="vdiag-header">
+          <span class="vdiag-title">Production Agentic UI &amp; Event-Driven Execution Topology</span>
+          <span class="vdiag-tag">4-Tier Runtime</span>
+        </div>
 
- [Browser / Web Frontend]
-   |-- User Action -> POST /api/runs (Idempotency-Key + AbortSignal)
-   |-- Event Reducer (idle -> streaming -> awaiting_approval -> completed)
-   |-- rAF Token Coalescer + Sentence-Buffered ARIA Live Region
-   |-- BroadcastChannel (multi-tab run mirror) + localStorage(lastSeq)
-   v
- [Cloudflare Edge BFF / API Gateway (Zero Browser Secrets)]
-   |-- Origin / Domain Allowlist + Rate &amp; Daily Cost Caps
-   |-- PII Redaction &amp; Input Guardrails
-   |-- Multi-Model Router (Primary Model -> Fallback Model -> Deterministic Rule Engine)
-   v
- [Durable Orchestrator (Cloudflare Durable Objects / Workflows / Job Queue)]
-   |-- Assigns monotonic seq #1, #2, #3... per runId
-   |-- Executes long-running tools (AST codemods, RAG retrieval, MCP tools)
-   |-- Emits Typed Events: run.started | step.update | tool.call | token.delta | approval.required
-   |-- Persists event log for ?afterSeq=N / Last-Event-ID reconnect replay
-   v
- [LLM Inference &amp; Grounded Knowledge Store]
-   |-- Streaming Model Weights (Llama 3.3 / Gemini / Groq) + Structured JSON Schema Constraints
-   |-- Vector Store / D1 Grounded Knowledge Base</code></pre>
+        <div class="vdiag-layer">
+          <div class="vdiag-layer-head">
+            <h4>1. Browser / Web Frontend</h4>
+            <span class="vdiag-tag">Client Presentation &amp; Sync</span>
+          </div>
+          <div class="vdiag-row">
+            <div class="vdiag-node"><strong>Action &amp; Cancel Control</strong><span><code>POST /api/runs</code> with <code>Idempotency-Key</code> &amp; <code>AbortSignal</code></span></div>
+            <div class="vdiag-node"><strong>FSM Event Reducer</strong><span><code>idle</code> &rarr; <code>streaming</code> &rarr; <code>awaiting_approval</code> &rarr; <code>completed</code></span></div>
+            <div class="vdiag-node"><strong>Render &amp; A11y Shield</strong><span><code>rAF</code> token coalescer + sentence-buffered ARIA live region</span></div>
+            <div class="vdiag-node"><strong>Tab &amp; Cursor Sync</strong><span><code>BroadcastChannel</code> leader sync + persisted <code>lastSeq</code></span></div>
+          </div>
+        </div>
+
+        <div class="vdiag-arrow">&darr; Typed HTTPS + SSE / ReadableStream &darr;</div>
+
+        <div class="vdiag-layer amber">
+          <div class="vdiag-layer-head">
+            <h4>2. Cloudflare Edge BFF / API Gateway</h4>
+            <span class="vdiag-tag amber">Zero Browser Secrets</span>
+          </div>
+          <div class="vdiag-row">
+            <div class="vdiag-node"><strong>Origin &amp; Quota Gates</strong><span>Domain allowlist, rate limits &amp; daily spend caps</span></div>
+            <div class="vdiag-node"><strong>Input Hygiene</strong><span>PII redaction, screening &amp; prompt guardrails</span></div>
+            <div class="vdiag-node"><strong>Multi-Model Router</strong><span>Primary LLM &rarr; Fast Fallback &rarr; Deterministic Knowledge Engine</span></div>
+          </div>
+        </div>
+
+        <div class="vdiag-arrow">&darr; Durable Dispatch &amp; Monotonic Event Ordering &darr;</div>
+
+        <div class="vdiag-layer purple">
+          <div class="vdiag-layer-head">
+            <h4>3. Durable Orchestrator (Cloudflare Durable Objects / Workflows)</h4>
+            <span class="vdiag-tag purple">Stateful Execution</span>
+          </div>
+          <div class="vdiag-row">
+            <div class="vdiag-node"><strong>Monotonic Cursors</strong><span>Assigns strict <code>seq #1, #2, #3...</code> per <code>runId</code></span></div>
+            <div class="vdiag-node"><strong>Long-Running Tools</strong><span>AST codemods, RAG lookups, MCP tool execution</span></div>
+            <div class="vdiag-node"><strong>Typed Event Stream</strong><span><code>run.started</code>, <code>step.update</code>, <code>tool.call</code>, <code>token.delta</code>, <code>approval.required</code></span></div>
+            <div class="vdiag-node emerald-tint"><strong>Replay Event Log</strong><span>Resumes missed frames via <code>?afterSeq=N</code> / <code>Last-Event-ID</code></span></div>
+          </div>
+        </div>
+
+        <div class="vdiag-arrow">&darr; Server-Side Inference &amp; Retrieval &darr;</div>
+
+        <div class="vdiag-layer emerald">
+          <div class="vdiag-layer-head">
+            <h4>4. LLM Inference &amp; Grounded Knowledge Store</h4>
+            <span class="vdiag-tag emerald">Model &amp; Memory</span>
+          </div>
+          <div class="vdiag-row-2">
+            <div class="vdiag-node emerald-tint"><strong>Streaming Model Weights</strong><span>Llama 3.3 / Llama 4 / Gemini with structured JSON Schema constraints</span></div>
+            <div class="vdiag-node emerald-tint"><strong>Grounded Retrieval Store</strong><span>Local Vector Store RAG &amp; Cloudflare D1 knowledge base</span></div>
+          </div>
+        </div>
+      </div>
 
       <h3>Anatomy of Agentic Latency: Three Clocks Running Simultaneously</h3>
       <p>
