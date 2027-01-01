@@ -986,7 +986,7 @@
               <circle cx="12" cy="12" r="10"></circle>
               <polyline points="12 6 12 12 16 14"></polyline>
             </svg>
-            <span>38 min read</span>
+            <span>48 min read</span>
           </div>
           <div class="mfe-stat-item">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -1031,7 +1031,12 @@
         <li><a href="#section-11">11. Security: CSP, Nonces &amp; Token Brokerage</a></li>
         <li><a href="#section-12">12. CI/CD &amp; Dynamic Remote Discovery</a></li>
         <li><a href="#section-13">13. Production Reference Code Implementation</a></li>
-        <li><a href="#section-14">14. Architectural Readiness Checklist</a></li>
+        <li><a href="#section-14">14. Modern Toolchains: MF 2.0, Rspack &amp; Import Maps</a></li>
+        <li><a href="#section-15">15. Testing Strategies &amp; Contract Verification</a></li>
+        <li><a href="#section-16">16. Performance, Network Waterfalls &amp; Cache Rules</a></li>
+        <li><a href="#section-17">17. Observability &amp; Squad Error Attribution</a></li>
+        <li><a href="#section-18">18. WCAG 2.2 Accessibility Across MFE Boundaries</a></li>
+        <li><a href="#section-19">19. Architectural Readiness Checklist</a></li>
       </ul>
     </nav>
 
@@ -2500,9 +2505,279 @@ export const PaymentsMfeWrapper: React.FC = () =&gt; {
       </div>
     </section>
 
-    <!-- ── SECTION 14: Architectural Readiness Checklist ── -->
+    <!-- ── SECTION 14: Modern Toolchains Beyond Webpack 5 ── -->
     <section class="mfe-section" id="section-14">
-      <h2>14. Architectural Readiness Checklist</h2>
+      <h2>14. Modern Toolchains: Module Federation 2.0, Rspack &amp; Native Import Maps</h2>
+      <p>
+        While Webpack 5 popularized Module Federation, the MFE ecosystem has evolved significantly. Modern teams now
+        choose between Rust-accelerated bundlers, <strong>Module Federation 2.0</strong>, Vite plugins, or zero-bundler
+        browser-native <strong>Import Maps</strong>.
+      </p>
+
+      <div class="table-container">
+        <table class="mfe-table">
+          <thead>
+            <tr>
+              <th>Toolchain / Standard</th>
+              <th>Best For</th>
+              <th>Type Safety &amp; DX</th>
+              <th>Key Advantage Over Webpack 5</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Module Federation 2.0 (<code>@module-federation/enhanced</code>)</strong></td>
+              <td>Large TypeScript React/Next teams running multiple repos</td>
+              <td>Automatic <code>@mf-types</code> <code>.d.ts</code> hot sync + Chrome DevTools extension</td>
+              <td>Runtime plugin lifecycle hooks (<code>beforeLoad</code>, retry/fallback middleware) and shared type safety.</td>
+            </tr>
+            <tr>
+              <td><strong>Rspack</strong></td>
+              <td>Enterprises migrating massive Webpack setups</td>
+              <td>Full Webpack config parity in Rust</td>
+              <td>5&ndash;10x faster cold builds and HMR startup with first-class MF 2.0 compatibility.</td>
+            </tr>
+            <tr>
+              <td><strong>Vite + <code>@module-federation/vite</code></strong></td>
+              <td>Fast greenfield React / Vue teams</td>
+              <td>Instant ESM dev server</td>
+              <td>Minimal config boilerplate; pairs cleanly with lightweight static CDN deploys.</td>
+            </tr>
+            <tr>
+              <td><strong>Native Browser Import Maps</strong></td>
+              <td>Framework-agnostic micro-widgets &amp; single-spa ESM</td>
+              <td>Standard browser ES modules (zero magic wrapper)</td>
+              <td>Zero bundler runtime needed—the browser itself resolves shared dependencies natively.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Zero-Bundler Sharing with Native Import Maps</h3>
+      <p>
+        Every major evergreen browser (Chrome, Safari, Firefox, Edge) supports <code>&lt;script type="importmap"&gt;</code>.
+        Instead of Webpack rewriting imports at build time, the Host HTML tells the browser directly where shared ESM
+        packages live:
+      </p>
+
+      <div class="code-container">
+        <div class="code-header">
+          <span class="code-title">Native Browser Import Map &bull; Host index.html (No Bundler Runtime Required)</span>
+          <button class="code-copy-btn" onclick="copyCode(this)">Copy</button>
+        </div>
+        <pre class="code-block"><code>&lt;script type="importmap"&gt;
+{
+  "imports": {
+    "react": "https://cdn.bank.com/shared/react@19.0.0/index.mjs",
+    "react-dom/client": "https://cdn.bank.com/shared/react-dom@19.0.0/client.mjs",
+    "@bank/payments-mfe": "https://cdn.bank.com/payments/v2.4.1/main.mjs"
+  }
+}
+&lt;/script&gt;
+&lt;script type="module"&gt;
+  // Loaded natively by Chrome/Safari with zero Webpack/Vite runtime overhead!
+  const { mount } = await import('@bank/payments-mfe');
+  mount(document.getElementById('payments-slot'));
+&lt;/script&gt;</code></pre>
+      </div>
+    </section>
+
+    <!-- ── SECTION 15: Testing Strategies & Contract Verification ── -->
+    <section class="mfe-section" id="section-15">
+      <h2>15. Testing Strategies &amp; Cross-MFE Contract Verification</h2>
+      <p>
+        A classic trap is building independent MFEs only to force all 10 teams into a slow, flaky 2-hour end-to-end
+        selenium/Playwright regression suite before any team can ship. If every deploy needs full-system E2E sign-off,
+        you lost independent deployability.
+      </p>
+
+      <div class="callout callout-beginner">
+        <div class="callout-title">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="16" x2="12" y2="12"></line>
+            <line x1="12" y1="8" x2="12.01" y2="8"></line>
+          </svg>
+          Beginner Translation: How Do Teams Test Without Running Everything?
+        </div>
+        <p>
+          Treat the Host &harr; Remote boundary like an electrical wall outlet. As long as the <strong>plug shape</strong>
+          (the <code>mount()</code> props and Event Bus schemas) is verified by automated contract tests on both sides,
+          Team A can safely upgrade their toaster without re-testing the house's entire electrical grid.
+        </p>
+      </div>
+
+      <h3>The 4-Tier MFE Testing Pyramid</h3>
+      <div class="table-container">
+        <table class="mfe-table">
+          <thead>
+            <tr>
+              <th>Testing Tier</th>
+              <th>Where It Runs</th>
+              <th>Speed</th>
+              <th>What It Catches</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. Unit &amp; Component Tests</strong></td>
+              <td>Inside each Remote repo (Vitest / Testing Library)</td>
+              <td>&lt; 30s</td>
+              <td>Business rules, state reducers, validation bugs, form edge cases.</td>
+            </tr>
+            <tr>
+              <td><strong>2. Consumer-Driven Contract Tests</strong></td>
+              <td>Remote + Host CI (TypeScript types + Zod schema checks)</td>
+              <td>&lt; 15s</td>
+              <td>Missing props, breaking Event Bus payload renames, incompatible shared React semver.</td>
+            </tr>
+            <tr>
+              <td><strong>3. Mock-Shell Playwright + Axe</strong></td>
+              <td>Remote PR pipeline against its own standalone harness</td>
+              <td>1&ndash;2 min</td>
+              <td>Broken layouts, CSS clashes, WCAG 2.2 accessibility violations, failed fallback states.</td>
+            </tr>
+            <tr>
+              <td><strong>4. Thin Canary Smoke Suite</strong></td>
+              <td>Staging / Prod after Manifest flip (critical journeys only)</td>
+              <td>&lt; 90s</td>
+              <td>CDN 404/CORS misconfigurations, broken <code>remoteEntry.js</code> URLs, live token broker issues.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="code-container">
+        <div class="code-header">
+          <span class="code-title">Contract Guard &bull; @bank/core-sdk/contracts/events.ts</span>
+          <button class="code-copy-btn" onclick="copyCode(this)">Copy</button>
+        </div>
+        <pre class="code-block"><code>import { z } from 'zod';
+
+// Shared schema package tested in CI whenever either Host or Remote emits/consumes events
+export const TransferCompletedSchema = z.object({
+  transactionId: z.string().uuid(),
+  amount: z.number().positive(),
+  currency: z.enum(['USD', 'INR', 'EUR', 'GBP']),
+});
+
+export function publishValidatedEvent&lt;T&gt;(name: string, schema: z.ZodType&lt;T&gt;, payload: unknown) {
+  const parsed = schema.safeParse(payload);
+  if (!parsed.success) {
+    console.error(`[MFE Contract Violation] Invalid payload for "${name}":`, parsed.error.flatten());
+    return false;
+  }
+  window.dispatchEvent(new CustomEvent(name, { detail: parsed.data }));
+  return true;
+}</code></pre>
+      </div>
+    </section>
+
+    <!-- ── SECTION 16: Performance, Network Waterfalls & Cache Rules ── -->
+    <section class="mfe-section" id="section-16">
+      <h2>16. Performance Engineering: Defeating Waterfalls &amp; Cache Pitfalls</h2>
+      <p>
+        Splitting a frontend into multiple bundles introduces a silent performance killer: the <strong>Serial Network
+          Waterfall</strong> (HTML &rarr; <code>shell.js</code> &rarr; <code>remoteEntry.js</code> &rarr;
+        <code>paymentsChunk.js</code> &rarr; API data fetch). Without deliberate preloading and cache rules, LCP can
+        degrade by 1.5+ seconds on mobile networks.
+      </p>
+
+      <h3>Three Mandatory Speed Rules for Production MFEs</h3>
+      <ol>
+        <li><strong>The Golden Cache-Control Split:</strong> Never cache <code>remoteEntry.js</code> or
+          <code>mfe-manifest.json</code> long-term! Serve entry manifests with
+          <code>Cache-Control: public, max-age=0, must-revalidate</code> so rollbacks and hotfixes reach users on the
+          very next navigation. Meanwhile, serve hashed JS chunks (<code>payments.7f9c12.js</code>) with
+          <code>Cache-Control: public, max-age=31536000, immutable</code>.</li>
+        <li><strong>Hover / Intent Prefetching &amp; Speculation Rules:</strong> Preload critical
+          <code>remoteEntry.js</code> scripts via <code>&lt;link rel="modulepreload"&gt;</code> or warm the remote module
+          factory in the background when a user hovers over navigation links (<code>onMouseEnter</code> /
+          <code>onFocus</code>).</li>
+        <li><strong>Strict Per-MFE Size &amp; CLS Budgets:</strong> Cap the Host Shell at &le;85 KB gzipped,
+          <code>remoteEntry.js</code> at &le;8 KB gzipped, and reserve exact container dimensions in skeleton loaders so
+          async mounting never pushes surrounding content down (<code>CLS = 0.00</code>).</li>
+      </ol>
+    </section>
+
+    <!-- ── SECTION 17: Observability & Squad Error Attribution ── -->
+    <section class="mfe-section" id="section-17">
+      <h2>17. Observability, Tracing &amp; "Who Broke Production?" Attribution</h2>
+      <p>
+        In a monolithic app, every JavaScript crash goes to one frontend alert channel. With 12 MFE squads sharing a
+        single domain, untagged telemetry leaves teams arguing over who owns a 500ms INP spike or unhandled promise
+        rejection on <code>/accounts</code>.
+      </p>
+
+      <div class="code-container">
+        <div class="code-header">
+          <span class="code-title">MFE-Tagged Telemetry Wrapper &bull; @bank/core-sdk/telemetry.ts</span>
+          <button class="code-copy-btn" onclick="copyCode(this)">Copy</button>
+        </div>
+        <pre class="code-block"><code>export interface MfeIdentity {
+  mfeName: string;       // e.g., "paymentsRemote"
+  version: string;       // e.g., "v2.4.1"
+  squadOwner: string;    // e.g., "squad-payments-oncall" (routes PagerDuty/Slack alerts)
+}
+
+export function reportMfeError(error: Error, identity: MfeIdentity, route: string) {
+  navigator.sendBeacon('/api/telemetry/mfe-errors', JSON.stringify({
+    message: error.message,
+    stack: error.stack,
+    route,
+    ...identity, // Tags every error directly to owning squad &amp; exact CDN release!
+    timestamp: Date.now(),
+  }));
+}</code></pre>
+      </div>
+    </section>
+
+    <!-- ── SECTION 18: WCAG 2.2 Accessibility Across MFE Boundaries ── -->
+    <section class="mfe-section" id="section-18">
+      <h2>18. WCAG 2.2 Accessibility &amp; Focus Continuity Across MFEs</h2>
+      <p>
+        When multiple independent squads assemble one screen, accessibility frequently breaks at the seams—resulting in
+        broken keyboard tab orders, duplicate <code>&lt;h1&gt;</code> tags, or silent route transitions for screen
+        readers.
+      </p>
+
+      <ul>
+        <li><strong>Heading Hierarchy Governance:</strong> Reserve the single page <code>&lt;h1&gt;</code> cleanly (either
+          in the Host Shell header or strictly delegated to the primary route MFE). Embedded sidebar or widget MFEs
+          <strong>must start at <code>&lt;h2&gt;</code> or <code>&lt;h3&gt;</code></strong> so screen reader heading
+          outlines stay logical.</li>
+        <li><strong>Shared Portal Root &amp; Keyboard Trap Hygiene:</strong> Provide a shared
+          <code>&lt;div id="shell-portal-root"&gt;</code> in the Host document for modals, dialogs, and toast alerts.
+          Using native HTML <code>&lt;dialog&gt;</code> or <code>showModal()</code> guarantees browser-native Escape key
+          dismissal and background <code>inert</code> locking without z-index wars between teams.</li>
+        <li><strong>Route Change Focus Transfer:</strong> Because client-side MFE navigation doesn't reload the browser,
+          move keyboard focus to the Shell's <code>&lt;main id="main-content" tabindex="-1"&gt;</code> wrapper and update
+          a Shell <code>aria-live="polite"</code> region on every remote route change:</li>
+      </ul>
+
+      <div class="code-container">
+        <div class="code-header">
+          <span class="code-title">Accessible MFE Route Announcer &bull; Host Shell</span>
+          <button class="code-copy-btn" onclick="copyCode(this)">Copy</button>
+        </div>
+        <pre class="code-block"><code>// Announces new Remote pages smoothly to NVDA, JAWS, and VoiceOver users
+export function onRemoteRouteMounted(pageTitle: string) {
+  document.title = `${pageTitle} | Enterprise Portal`;
+
+  const announcer = document.getElementById('shell-route-announcer');
+  if (announcer) {
+    announcer.textContent = `Navigated to ${pageTitle}`;
+  }
+
+  const mainSlot = document.getElementById('main-content');
+  mainSlot?.focus({ preventScroll: true });
+}</code></pre>
+      </div>
+    </section>
+
+    <!-- ── SECTION 19: Architectural Readiness Checklist ── -->
+    <section class="mfe-section" id="section-19">
+      <h2>19. Architectural Readiness Checklist</h2>
       <p>
         Before promoting your micro-frontend architecture to enterprise production, verify each requirement:
       </p>
@@ -2516,14 +2791,18 @@ export const PaymentsMfeWrapper: React.FC = () =&gt; {
           across transitions between Shell and multiple child routes without URL corruption.</li>
         <li><strong>&check; Circuit Breakers &amp; Fallbacks in Place:</strong> Simulated 404/504 errors on
           <code>remoteEntry.js</code> prove the rest of the shell remains fully functional with zero blank screens.</li>
-        <li><strong>&check; Event Bus Cleanup Guaranteed:</strong> Every subscription returns an unmount cleanup
-          function; zero detached DOM leaks under memory profiling.</li>
+        <li><strong>&check; Event Bus Cleanup &amp; Zod Contracts Enforced:</strong> Every subscription returns an
+          unmount cleanup function and validates payloads against shared TypeScript/Zod schemas.</li>
         <li><strong>&check; CSS Scoping Validated:</strong> No bare tag selectors (e.g. <code>p</code>,
           <code>button</code>, <code>input</code>) or un-scoped classes bleed outside the child DOM.</li>
-        <li><strong>&check; Dynamic Discovery Enabled:</strong> Remotes deployed independently to versioned CDN buckets
-          without rebuilding the Shell application.</li>
-        <li><strong>&check; Token Broker Secured:</strong> Zero OAuth tokens or credentials stored in
-          <code>localStorage</code>; ephemeral tokens requested through the Shell SDK.</li>
+        <li><strong>&check; Cache-Control Split Configured:</strong> <code>remoteEntry.js</code> &amp; manifests served
+          with <code>no-cache, must-revalidate</code> while hashed chunks use <code>immutable</code> 1-year caching.</li>
+        <li><strong>&check; Squad Telemetry Attribution Active:</strong> Error Boundaries and Core Web Vitals tag every
+          event with <code>{ mfeName, version, squadOwner }</code> for instant incident routing.</li>
+        <li><strong>&check; WCAG 2.2 Cross-MFE Accessibility Verified:</strong> Single <code>&lt;h1&gt;</code> per view,
+          route-change focus transfer, and shared modal portal rules pass automated <code>axe-core</code> gates.</li>
+        <li><strong>&check; Dynamic Discovery &amp; Token Broker Secured:</strong> Remotes deploy independently via
+          versioned CDN manifests, and zero OAuth credentials sit in <code>localStorage</code>.</li>
       </ul>
 
       <div class="tag-strip" style="margin-top: 2rem;">
