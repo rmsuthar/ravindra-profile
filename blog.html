@@ -525,6 +525,7 @@
         <li><a href="#chapter-14">14. Architecting Responsive, High-Performance Web Applications: React, Angular, TypeScript &amp; The AI Multiplier</a></li>
         <li><a href="#chapter-15">15. Enterprise SecOps, Detection Engineering &amp; IAM Architecture: SIEM, SOC, SOAR, XDR &amp; Zero-Trust Defense</a></li>
         <li><a href="#chapter-16">16. Agentic UI Patterns: Streaming Outputs, Long-Running Async Tasks, Event-Driven State &amp; Production LLM Backends</a></li>
+        <li><a href="#chapter-17">17. JavaScript Signals: Internals, Push-Pull DAG Traversal &amp; Production Challenges</a></li>
       </ul>
     </div>
 
@@ -2358,6 +2359,65 @@ export default {
       </div>
     </article>
 
+    <!-- Chapter 17: JavaScript Signals Architecture -->
+    <article class="journal-section">
+      <div
+        style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 0.5rem;">
+        <h2 id="chapter-17" style="margin-bottom: 0;">17. JavaScript Signals: Internals, Push-Pull Graph Traversal &amp;
+          Production Challenges</h2>
+        <a href="/javascript-signals-architecture" class="btn btn-sm"
+          style="background: var(--brand-primary); color: #ffffff; text-decoration: none; padding: 0.35rem 0.85rem; border-radius: 4px; font-weight: 600; font-size: 0.82rem;">
+          Read Full Signals Whitepaper &rarr;
+        </a>
+      </div>
+      <p
+        style="font-size: 1.02rem; color: var(--text-muted); margin-top: 0.25rem; margin-bottom: 1.25rem; font-style: italic;">
+        A beginner-to-advanced deep dive into fine-grained reactive Signals: runtime dependency tracking stacks,
+        two-phase Push-Pull DAG traversal defeating the Diamond Problem, and solving memory, async, and SSR pitfalls.
+      </p>
+
+      <p>
+        Instead of re-running entire component trees to guess what changed, <strong>Signals</strong> build a live
+        directed graph of <code>signal()</code> producers, lazy <code>computed()</code> nodes, and <code>effect()</code>
+        consumers. Updating a root signal touches only the exact leaf expressions downstream—scaling at
+        <strong>O(active dependents)</strong> rather than O(component subtree).
+      </p>
+
+      <div class="callout-card">
+        <strong>Complete Beginner-to-Advanced Whitepaper:</strong> Explore interactive visual SVG DAG diagrams, line-by-line
+        tracking stack traces, a full 60-line TypeScript Signal engine + doubly-linked list memory analysis, and the
+        7 production traps at <a href="/javascript-signals-architecture"
+          style="color: var(--brand-primary); font-weight: 700; text-decoration: underline;">/javascript-signals-architecture</a>.
+      </div>
+
+      <h3>Key Internals Covered</h3>
+      <ul>
+        <li><strong>Automatic Dependency Tracking:</strong> Using a synchronous <code>activeObserver</code> call-stack
+          pointer with <code>try/finally</code> cleanup so dynamic branches (<code>if/else</code>) auto-unsubscribe cleanly.</li>
+        <li><strong>Two-Phase Push-Pull Traversal:</strong> Phase 1 marks downstream children <code>DIRTY</code> /
+          <code>CHECK</code> without running math; Phase 2 pulls lazily on demand in topological order, completely
+          eliminating Diamond Problem glitches.</li>
+        <li><strong>Production Challenges:</strong> Guarding against <code>await</code> tracking loss, zombie effect
+          memory leaks, circular feedback loops (<code>untracked()</code>/<code>.peek()</code>), in-place array mutations,
+          and SSR cross-request state leaks.</li>
+      </ul>
+
+      <p style="margin-top: 1.25rem;">
+        <a href="/javascript-signals-architecture" class="btn btn-sm btn-primary"
+          style="display: inline-flex; align-items: center; gap: 0.5rem; text-decoration: none;">
+          <span>Read Complete JavaScript Signals Guide (Beginner to Advanced) &rarr;</span>
+        </a>
+      </p>
+
+      <div class="tag-strip" style="margin-top: 1.5rem;">
+        <span class="badge badge-ai">JavaScript Signals</span>
+        <span class="badge">TC39 Signals</span>
+        <span class="badge">Push-Pull DAG</span>
+        <span class="badge">Diamond Problem</span>
+        <span class="badge">Angular &amp; SolidJS</span>
+      </div>
+    </article>
+
   </main>
 
   <footer class="site-footer" role="contentinfo">
@@ -2377,6 +2437,7 @@ export default {
         <a href="/high-performance-web-architecture">High-Performance &amp; Responsive Web</a>
         <a href="/secops-siem-soar-iam-architecture">SecOps &amp; IAM</a>
         <a href="/streaming-async-agentic-ui">Streaming Agentic UI</a>
+        <a href="/javascript-signals-architecture">JS Signals</a>
         <a href="/tools">Developer Tools</a>
         <a href="/privacy">Privacy &amp; Cookies</a>
       </div>

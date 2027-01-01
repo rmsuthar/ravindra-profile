@@ -340,6 +340,19 @@ const KNOWLEDGE_FALLBACKS = [
   - [Engineering Journal & Architecture Guide Chapter 16](https://ravindra.lets.gen.in/blog#chapter-16)`
   },
   {
+    triggers: ['signal', 'signals', 'tc39 signals', 'push-pull', 'diamond problem', 'fine-grained reactivity', 'dependency tracking', 'effect scope'],
+    answer: `**JavaScript Signals Architecture — Beginner Basics to Push-Pull Graph Traversal & Challenges:**
+
+- **What Signals Solve**: Unlike top-down Virtual DOM tree diffing or Zone.js dirty-checking, Signals maintain a live dependency graph of producers (\`signal\`), lazy derived values (\`computed\`), and side effects (\`effect\`) so updates touch only O(active dependents).
+- **How Graph Traversal Works**:
+  1. **Automatic Runtime Tracking**: Consumers push themselves onto a synchronous \`activeObserver\` stack; reading a signal getter automatically registers the edge and cleans up stale dynamic branches in \`try/finally\`.
+  2. **Two-Phase Push-Pull DAG Traversal**: Phase 1 pushes \`DIRTY\` / \`CHECK\` flags downward with zero wasted calculations; Phase 2 pulls upstream values lazily in topological order, eliminating the **Diamond Problem** glitch completely.
+  3. **Production Challenges**: Async \`await\` tracking loss, zombie effect memory leaks (requiring disposal scopes), feedback loops (\`untracked()\`/\`.peek()\`), in-place mutation bugs, and SSR per-request state isolation.
+- **Read the Complete Guide**:
+  - [JavaScript Signals: Beginner to Advanced Guide](https://ravindra.lets.gen.in/javascript-signals-architecture)
+  - [Engineering Journal Chapter 17](https://ravindra.lets.gen.in/blog#chapter-17)`
+  },
+  {
     triggers: ['castserv', 'onomastic', 'lineage', 'heritage', 'caste', 'patronymic', 'cultural identity'],
     answer: `**castserv 🇮🇳 — Stateless Onomastic Intelligence & Cultural Lineage Engine:**
 
@@ -1057,6 +1070,10 @@ Guidelines:
         url.pathname = '/streaming-async-agentic-ui.html';
         assetRequest = new Request(url.toString(), request);
       }
+      if (url.pathname === '/javascript-signals-architecture' || url.pathname === '/signals-architecture' || url.pathname === '/javascript-signals') {
+        url.pathname = '/javascript-signals-architecture.html';
+        assetRequest = new Request(url.toString(), request);
+      }
 
       const response = await env.ASSETS.fetch(assetRequest);
       const contentType = response.headers.get('content-type') || '';
@@ -1091,6 +1108,9 @@ Guidelines:
         url.pathname === '/streaming-async-agentic-ui' ||
         url.pathname === '/event-driven-agentic-ui' ||
         url.pathname === '/llm-frontend-integration' ||
+        url.pathname === '/javascript-signals-architecture' ||
+        url.pathname === '/signals-architecture' ||
+        url.pathname === '/javascript-signals' ||
         url.pathname.endsWith('.html') ||
         url.pathname.endsWith('.pdf') ||
         url.pathname.endsWith('.docx')
