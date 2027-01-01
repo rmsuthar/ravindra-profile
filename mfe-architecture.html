@@ -14,7 +14,7 @@
   <link rel="canonical" href="https://ravindra.lets.gen.in/mfe-architecture">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="alternate icon" href="favicon.ico">
-  <link rel="stylesheet" href="style.css?v=20261114-v1">
+  <link rel="stylesheet" href="style.css?v=20270101-v1">
 
   <!-- OpenGraph Metadata -->
   <meta property="og:title" content="Micro Frontend (MFE) Architectures: The Complete Guide (Basic to Advanced)">
@@ -49,6 +49,7 @@
       "url": "https://ravindra.lets.gen.in/"
     },
     "datePublished": "2026-10-24",
+    "dateModified": "2027-01-01",
     "inLanguage": "en-US",
     "mainEntityOfPage": "https://ravindra.lets.gen.in/mfe-architecture"
   }
@@ -582,6 +583,180 @@
         height: 2.5rem;
       }
     }
+
+    /* ── Beginner Cards, Step Flows & Glossaries ─── */
+    .beginner-card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+      gap: 1rem;
+      margin: 1.5rem 0;
+    }
+
+    .beginner-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-top: 3px solid #2563eb;
+      border-radius: 10px;
+      padding: 1.1rem 1.15rem;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+
+    .beginner-card h4 {
+      margin: 0 0 0.45rem;
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .beginner-card p {
+      margin: 0;
+      font-size: 0.9rem;
+      line-height: 1.55;
+      color: #334155;
+    }
+
+    .step-flow {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.85rem;
+      margin: 1.5rem 0;
+    }
+
+    .step-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 1rem 1.15rem;
+    }
+
+    .step-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #2563eb;
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 0.1rem;
+    }
+
+    .step-body h4 {
+      margin: 0 0 0.3rem;
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .step-body p {
+      margin: 0;
+      font-size: 0.9rem;
+      line-height: 1.55;
+      color: #334155;
+    }
+
+    .glossary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 0.9rem;
+      margin: 1.5rem 0;
+    }
+
+    .glossary-item {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 0.95rem 1.05rem;
+    }
+
+    .glossary-term {
+      display: block;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #1d4ed8;
+      margin-bottom: 0.3rem;
+    }
+
+    .glossary-def {
+      display: block;
+      font-size: 0.88rem;
+      line-height: 1.5;
+      color: #334155;
+    }
+
+    .callout-beginner {
+      border-left-color: #059669;
+      background: #ecfdf5;
+    }
+
+    .callout-beginner .callout-title {
+      color: #065f46;
+    }
+
+    .callout-beginner p {
+      color: #064e3b;
+      margin: 0;
+    }
+
+    .page-wireframe {
+      background: #f8fafc;
+      border: 2px dashed #94a3b8;
+      border-radius: 12px;
+      padding: 1.15rem;
+      margin: 1.5rem 0;
+    }
+
+    .wireframe-shell {
+      background: #eff6ff;
+      border: 2px solid #2563eb;
+      border-radius: 8px;
+      padding: 0.75rem 1rem;
+      margin-bottom: 0.9rem;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #1e3a8a;
+    }
+
+    .wireframe-slots {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 0.85rem;
+    }
+
+    .wireframe-slot {
+      background: #ffffff;
+      border: 2px solid #10b981;
+      border-radius: 8px;
+      padding: 0.85rem;
+    }
+
+    .wireframe-slot.alt {
+      border-color: #8b5cf6;
+    }
+
+    .wireframe-slot.warn {
+      border-color: #f59e0b;
+    }
+
+    .wireframe-slot strong {
+      display: block;
+      font-size: 0.9rem;
+      color: #0f172a;
+      margin-bottom: 0.25rem;
+    }
+
+    .wireframe-slot span {
+      display: block;
+      font-size: 0.82rem;
+      color: #475569;
+      line-height: 1.45;
+    }
   </style>
 </head>
 
@@ -624,7 +799,8 @@
     <header class="mfe-header">
       <div class="mfe-badge-row">
         <span class="status-pill"><span class="status-dot"></span> Architectural Whitepaper</span>
-        <span class="badge">System Design</span>
+        <span class="badge">Beginner-Friendly Start</span>
+        <span class="badge">Hands-On Starter Lab</span>
         <span class="badge">Module Federation</span>
         <span class="badge">Enterprise BFSI Scale</span>
       </div>
@@ -654,7 +830,7 @@
               <circle cx="12" cy="12" r="10"></circle>
               <polyline points="12 6 12 12 16 14"></polyline>
             </svg>
-            <span>22 min read</span>
+            <span>38 min read</span>
           </div>
           <div class="mfe-stat-item">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -663,7 +839,7 @@
               <line x1="8" y1="2" x2="8" y2="6"></line>
               <line x1="3" y1="10" x2="21" y2="10"></line>
             </svg>
-            <span>Updated October 2026</span>
+            <span>Updated January 2027</span>
           </div>
         </div>
       </div>
@@ -683,6 +859,9 @@
         Table of Contents
       </h2>
       <ul class="mfe-toc-grid">
+        <li><a href="#section-00">0. Beginner Start Here: Plain-English Guide &amp; Glossary</a></li>
+        <li><a href="#section-00b">0B. Build Your First Micro Frontend (Hands-On Lab)</a></li>
+        <li><a href="#section-00c">0C. Beginner Mistakes &amp; Debugging FAQ</a></li>
         <li><a href="#section-01">1. The Fundamentals: What &amp; Why</a></li>
         <li><a href="#section-02">2. When to Use (and When NOT to Use)</a></li>
         <li><a href="#section-03">3. Composition Patterns Taxonomy</a></li>
@@ -699,6 +878,391 @@
         <li><a href="#section-14">14. Architectural Readiness Checklist</a></li>
       </ul>
     </nav>
+
+    <!-- ── SECTION 00: Beginner's Zero-Jargon Start Here ── -->
+    <section class="mfe-section" id="section-00">
+      <h2>00. Beginner Start Here: Micro Frontends in Plain English</h2>
+      <p>
+        If you have never built a Micro Frontend before, ignore all the enterprise buzzwords for the next five minutes.
+        At its core, a <strong>Micro Frontend (MFE)</strong> is simply a technique for breaking <strong>one big website</strong>
+        into <strong>multiple smaller, independent mini-apps</strong>—where different teams can build and deploy their
+        piece of the page without touching or breaking anyone else's code.
+      </p>
+
+      <div class="callout callout-beginner">
+        <div class="callout-title">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="16" x2="12" y2="12"></line>
+            <line x1="12" y1="8" x2="12.01" y2="8"></line>
+          </svg>
+          The Shopping Mall Analogy
+        </div>
+        <p>
+          Think of an airport terminal or shopping mall. To a visitor, it looks like <strong>one seamless building</strong>
+          with consistent signs, lighting, and walkways (that's the <strong>Host Shell App</strong>). Inside, each store
+          or restaurant runs its own kitchen, hires its own staff, and updates its own menu whenever it wants—without
+          closing the entire mall (those are the <strong>Remote Micro Frontends</strong>).
+        </p>
+      </div>
+
+      <h3>What Does a Micro Frontend Page Actually Look Like?</h3>
+      <p>
+        Suppose you open an online banking or shopping website at <code>https://app.example.com</code>. To you as a
+        user, it feels like one smooth website. Behind the scenes, four separate engineering teams actually built
+        different parts of that single browser tab:
+      </p>
+
+      <div class="page-wireframe" aria-label="Visual layout showing how a Host Shell renders three separate Remote Micro Frontends">
+        <div class="wireframe-shell">
+          🏠 HOST / SHELL APP (Platform Team) — Owns Top Navigation Bar, URL Routing, Login Session &amp; Shared Theme
+        </div>
+        <div class="wireframe-slots">
+          <div class="wireframe-slot">
+            <strong>📦 MFE 1: Product / Account List</strong>
+            <span>Owned by <strong>Team Alpha</strong> (own Git repo, own deploy pipeline). Renders inside the main left slot.</span>
+          </div>
+          <div class="wireframe-slot alt">
+            <strong>🛒 MFE 2: Cart / Wire Transfer Drawer</strong>
+            <span>Owned by <strong>Team Beta</strong>. Updates at 11 AM on Tuesday even while Team Alpha is mid-sprint.</span>
+          </div>
+          <div class="wireframe-slot warn">
+            <strong>💬 MFE 3: Live AI Support / Offers Widget</strong>
+            <span>Owned by <strong>Team Gamma</strong>. If this widget fails to load, the rest of the page still works normally.</span>
+          </div>
+        </div>
+      </div>
+
+      <h3>How a Project Evolves: Why Teams Move From Monolith to MFEs</h3>
+      <div class="table-container">
+        <table class="mfe-table">
+          <thead>
+            <tr>
+              <th>Stage</th>
+              <th>How Code Is Organized</th>
+              <th>What Life Feels Like for Developers</th>
+              <th>When Beginners Should Choose It</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. Single Repo Monolith</strong></td>
+              <td>1 React/Angular app, 1 Git repo, 1 deploy job.</td>
+              <td>Super fast to start! Local setup takes 2 minutes. Easy to refactor shared components.</td>
+              <td><strong>Best default</strong> for solo projects, startups, and teams of 1–15 engineers.</td>
+            </tr>
+            <tr>
+              <td><strong>2. Modular Monorepo</strong></td>
+              <td>1 repo split into feature folders/packages (Nx / Turborepo).</td>
+              <td>Clean boundaries between features, still ships as one bundle with one CI pipeline.</td>
+              <td>Great when 10–30 engineers work on one product and share a release schedule.</td>
+            </tr>
+            <tr>
+              <td><strong>3. Micro Frontends (MFEs)</strong></td>
+              <td>Multiple independent apps stitched together in the browser at runtime.</td>
+              <td>Each squad ships on its own schedule (zero merge-freeze wait), at the cost of extra DevOps &amp; governance.</td>
+              <td>Choose only when multiple squads block each other's releases or migrate huge legacy apps gradually.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>How the Browser Loads a Micro Frontend (Step-by-Step)</h3>
+      <p>
+        A frequent beginner misconception is thinking Micro Frontends magically merge code inside Git. In modern runtime
+        MFEs, the stitching happens <strong>live inside the visitor's Chrome/Safari browser</strong>:
+      </p>
+
+      <div class="step-flow">
+        <div class="step-item">
+          <div class="step-num">1</div>
+          <div class="step-body">
+            <h4>User visits <code>https://shop.example.com/checkout</code></h4>
+            <p>The browser downloads the tiny <strong>Host (Shell) App</strong> HTML &amp; JS bundle first—so the header, sidebar, and user profile render immediately.</p>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-num">2</div>
+          <div class="step-body">
+            <h4>Host inspects the URL route (<code>/checkout</code>)</h4>
+            <p>The Host router sees that <code>/checkout</code> belongs to the Checkout Team's Remote MFE, not the Host itself.</p>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-num">3</div>
+          <div class="step-body">
+            <h4>Host fetches the Remote's "Menu Card" (<code>remoteEntry.js</code>)</h4>
+            <p>Instead of downloading the whole Checkout app upfront, the browser loads a small ~5KB manifest file hosted on the Checkout Team's CDN.</p>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-num">4</div>
+          <div class="step-body">
+            <h4>Shared libraries are negotiated (No Double Downloads!)</h4>
+            <p>The Host tells the Remote: <em>"I already loaded React 19—just reuse mine instead of downloading React a second time."</em></p>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-num">5</div>
+          <div class="step-body">
+            <h4>Remote Checkout component mounts onto the screen</h4>
+            <p>The JS chunk for <code>&lt;CheckoutFlow /&gt;</code> downloads lazily, mounts inside the Host's page container, and feels completely native to the user.</p>
+          </div>
+        </div>
+      </div>
+
+      <h3>Beginner Glossary: 10 Terms Explained Without Jargon</h3>
+      <div class="glossary-grid">
+        <div class="glossary-item">
+          <span class="glossary-term">1. Host / Shell App</span>
+          <span class="glossary-def">The outer container app that loads first, renders the shared navigation bar and footer, checks login status, and decides which Remote MFE to mount where.</span>
+        </div>
+        <div class="glossary-item">
+          <span class="glossary-term">2. Remote (Child) MFE</span>
+          <span class="glossary-def">A smaller feature app (like Cart, Search, or Profile) built by a feature team and dynamically loaded into the Host at runtime.</span>
+        </div>
+        <div class="glossary-item">
+          <span class="glossary-term">3. Monolith</span>
+          <span class="glossary-def">One single unified frontend codebase where every feature lives together and everything must be rebuilt and deployed as one unit.</span>
+        </div>
+        <div class="glossary-item">
+          <span class="glossary-term">4. Runtime vs. Build-Time</span>
+          <span class="glossary-def"><strong>Build-time</strong> bundles an npm package before deploying (requiring a Host rebuild on every change). <strong>Runtime</strong> loads the child over HTTP while the user is browsing.</span>
+        </div>
+        <div class="glossary-item">
+          <span class="glossary-term">5. <code>remoteEntry.js</code></span>
+          <span class="glossary-def">A tiny manifest file published by a Remote MFE that lists which components it exposes (e.g., <code>./CartDrawer</code>) and which dependencies it needs.</span>
+        </div>
+        <div class="glossary-item">
+          <span class="glossary-term">6. Singleton Dependency</span>
+          <span class="glossary-def">A rule telling the bundler: "Load ONLY ONE copy of React (or our Design System) into browser memory and share it across every MFE."</span>
+        </div>
+        <div class="glossary-item">
+          <span class="glossary-term">7. Event Bus / CustomEvent</span>
+          <span class="glossary-def">A walkie-talkie messaging pattern letting Remote A announce <code>"item-added-to-cart"</code> so Remote B updates its badge—without either team importing each other's code.</span>
+        </div>
+        <div class="glossary-item">
+          <span class="glossary-term">8. Shadow DOM / CSS Scoping</span>
+          <span class="glossary-def">Browser or build-tool walls that prevent a CSS class like <code>.btn</code> in Team A's MFE from accidentally restyling buttons in Team B's MFE.</span>
+        </div>
+        <div class="glossary-item">
+          <span class="glossary-term">9. Circuit Breaker / Fallback UI</span>
+          <span class="glossary-def">Safety armor around a Remote MFE: if Team C's server crashes, the Host catches the error and displays a polite "Widget temporarily unavailable" card instead of a white screen.</span>
+        </div>
+        <div class="glossary-item">
+          <span class="glossary-term">10. Strangler Fig Migration</span>
+          <span class="glossary-def">Gradually replacing an old AngularJS or jQuery website one page at a time using MFEs, rather than stopping business work for a 2-year total rewrite.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── SECTION 00B: Hands-On Beginner Tutorial ── -->
+    <section class="mfe-section" id="section-00b">
+      <h2>00B. Build Your First Micro Frontend in 10 Minutes (Hands-On Lab)</h2>
+      <p>
+        Reading theory only clicks once you run real code on <code>localhost</code>. Below are the <strong>two simplest
+          ways for a beginner</strong> to build a working Micro Frontend today—first with zero build tools (plain HTML/JS
+        Web Components), then with a modern React + Vite setup.
+      </p>
+
+      <h3>Path A: Simplest Possible MFE (Zero Bundlers — Pure Browser Web Components)</h3>
+      <p>
+        Want to see the core idea of Micro Frontends in 30 seconds? A Remote team can deploy a single standard ES module
+        file (<code>promo-widget.js</code>) using browser-native Custom Elements + Shadow DOM. Notice how its red button
+        CSS never leaks out to the Host page!
+      </p>
+
+      <div class="code-container">
+        <div class="code-header">
+          <span class="code-title">Remote Team Widget &bull; https://cdn-remote.example.com/promo-widget.js</span>
+          <button class="code-copy-btn" onclick="copyCode(this)">Copy</button>
+        </div>
+        <pre class="code-block"><code>// Deployed independently by Team Gamma — works inside React, Angular, Vue, or plain HTML!
+class PromoBannerMfe extends HTMLElement {
+  connectedCallback() {
+    // Shadow DOM builds a wall so CSS inside this widget stays private
+    const shadow = this.attachShadow({ mode: 'open' });
+    const title = this.getAttribute('title') || 'Zero-Fee Transfers';
+
+    shadow.innerHTML = `
+      &lt;style&gt;
+        .card { padding: 14px 18px; border-radius: 10px; background: #eff6ff; border: 1px solid #93c5fd; font-family: system-ui; }
+        button { background: #dc2626; color: white; border: none; padding: 6px 12px; border-radius: 6px; cursor: pointer; }
+      &lt;/style&gt;
+      &lt;div class="card"&gt;
+        &lt;strong&gt;${title}&lt;/strong&gt;
+        &lt;button id="claimBtn"&gt;Claim Offer&lt;/button&gt;
+      &lt;/div&gt;
+    `;
+
+    shadow.querySelector('#claimBtn').addEventListener('click', () => {
+      // Talk back to the Host Shell safely via a standard browser CustomEvent
+      window.dispatchEvent(new CustomEvent('mfe:promo-claimed', { detail: { code: 'WELCOME2027' } }));
+    });
+  }
+}
+
+if (!customElements.get('promo-banner-mfe')) {
+  customElements.define('promo-banner-mfe', PromoBannerMfe);
+}</code></pre>
+      </div>
+
+      <div class="code-container">
+        <div class="code-header">
+          <span class="code-title">Host Shell HTML Page &bull; host/index.html</span>
+          <button class="code-copy-btn" onclick="copyCode(this)">Copy</button>
+        </div>
+        <pre class="code-block"><code>&lt;!-- Host loads Remote script at runtime, then drops the custom tag anywhere --&gt;
+&lt;script type="module" src="https://cdn-remote.example.com/promo-widget.js"&gt;&lt;/script&gt;
+
+&lt;header&gt;&lt;button&gt;Host Button (Stays default style, NOT red!)&lt;/button&gt;&lt;/header&gt;
+&lt;promo-banner-mfe title="Beginner MFE Demo"&gt;&lt;/promo-banner-mfe&gt;
+
+&lt;script&gt;
+  window.addEventListener('mfe:promo-claimed', (event) =&gt; {
+    console.log('Host received offer code:', event.detail.code);
+  });
+&lt;/script&gt;</code></pre>
+      </div>
+
+      <h3>Path B: Modern React + Vite Module Federation Starter (2 Local Apps)</h3>
+      <p>
+        In real React teams, you usually want React components sharing one copy of React across apps. Here is the
+        minimal folder structure for a beginner lab with two Vite React apps running side-by-side:
+      </p>
+
+      <pre class="architecture-diagram"><code>my-first-mfe/
+├── remote-cart/                 &lt;-- Runs on http://localhost:5001 (Exposes &lt;CartButton /&gt;)
+│   ├── src/
+│   │   ├── CartButton.jsx       &lt;-- Exported widget owned by Checkout Team
+│   │   └── App.jsx              &lt;-- Standalone playground so Team can test without Host!
+│   └── vite.config.js           &lt;-- federation({ name: 'remote_cart', exposes: ... })
+│
+└── host-shell/                  &lt;-- Runs on http://localhost:5000 (Mounts Remote widget)
+    ├── src/
+    │   └── App.jsx              &lt;-- Uses React.lazy(() =&gt; import('remote_cart/CartButton'))
+    └── vite.config.js           &lt;-- federation({ remotes: { remote_cart: '.../remoteEntry.js' } })</code></pre>
+
+      <div class="code-container">
+        <div class="code-header">
+          <span class="code-title">Step 1: Remote Vite Config &bull; remote-cart/vite.config.js</span>
+          <button class="code-copy-btn" onclick="copyCode(this)">Copy</button>
+        </div>
+        <pre class="code-block"><code>// npm install @originjs/vite-plugin-federation --save-dev
+import { defineConfig } from 'vite';
+import react from '@vitejs/plugin-react';
+import federation from '@originjs/vite-plugin-federation';
+
+export default defineConfig({
+  plugins: [
+    react(),
+    federation({
+      name: 'remote_cart',
+      filename: 'remoteEntry.js',
+      exposes: {
+        // Key = external import name, Value = local file inside remote-cart
+        './CartButton': './src/CartButton.jsx',
+      },
+      shared: ['react', 'react-dom'],
+    }),
+  ],
+  build: { target: 'esnext', minify: false, cssCodeSplit: false },
+  server: { port: 5001, cors: true },
+  preview: { port: 5001, cors: true },
+});</code></pre>
+      </div>
+
+      <div class="code-container">
+        <div class="code-header">
+          <span class="code-title">Step 2: Host Shell App Loading the Remote Safely &bull; host-shell/src/App.jsx</span>
+          <button class="code-copy-btn" onclick="copyCode(this)">Copy</button>
+        </div>
+        <pre class="code-block"><code>import React, { Suspense } from 'react';
+
+// Dynamically fetches remoteEntry.js from localhost:5001 ONLY when rendered!
+const RemoteCartButton = React.lazy(() =&gt; import('remote_cart/CartButton'));
+
+// Minimal ErrorBoundary so if Remote 5001 is stopped, Host 5000 does NOT crash
+class SafeSlot extends React.Component {
+  state = { hasError: false };
+  static getDerivedStateFromError() { return { hasError: true }; }
+  render() {
+    if (this.state.hasError) {
+      return &lt;div&gt;Cart service is temporarily offline—continue browsing safely!&lt;/div&gt;;
+    }
+    return this.props.children;
+  }
+}
+
+export default function App() {
+  return (
+    &lt;main&gt;
+      &lt;h1&gt;Host Shell App (Port 5000)&lt;/h1&gt;
+      &lt;SafeSlot&gt;
+        &lt;Suspense fallback={&lt;p&gt;Loading Cart Micro Frontend...&lt;/p&gt;}&gt;
+          &lt;RemoteCartButton initialCount={2} /&gt;
+        &lt;/Suspense&gt;
+      &lt;/SafeSlot&gt;
+    &lt;/main&gt;
+  );
+}</code></pre>
+      </div>
+
+      <div class="callout callout-tip">
+        <div class="callout-title">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+            <polyline points="22 4 12 14.01 9 11.01"></polyline>
+          </svg>
+          Pro Beginner Tip: How Do Developers Run Just ONE MFE Locally?
+        </div>
+        <p>
+          You should <strong>never</strong> have to start 12 different terminal servers on your laptop just to change a
+          button label! Keep two habits: (1) Give every Remote repo its own tiny standalone <code>src/App.jsx</code>
+          mount with mock user auth so you can develop at <code>localhost:5001</code> in isolation; (2) When testing
+          integration inside the Host, point <code>host-shell</code> at the <strong>deployed staging/QA CDN URLs</strong>
+          for the other 11 teams while loading only your local Remote on port 5001! With Vite federation plugins,
+          remember to run <code>npm run build &amp;&amp; npm run preview</code> on the Remote so <code>remoteEntry.js</code>
+          exists on port 5001.
+        </p>
+      </div>
+    </section>
+
+    <!-- ── SECTION 00C: Beginner Mistakes & Debugging FAQ ── -->
+    <section class="mfe-section" id="section-00c">
+      <h2>00C. Common Beginner Mistakes &amp; Debugging FAQ</h2>
+      <p>
+        Almost every developer learning Micro Frontends hits the exact same six roadblocks in their first week. Bookmark
+        this quick-reference troubleshooting table before moving to the enterprise deep dives below:
+      </p>
+
+      <div class="beginner-card-grid">
+        <div class="beginner-card">
+          <h4>1. "Nano-Frontend" Over-Splitting</h4>
+          <p><strong>Mistake:</strong> Making every small button, modal, or datepicker its own MFE. <strong>Fix:</strong> Shared UI atoms belong in an npm Design System package. Only split by <em>full business domain</em> (e.g., Accounts, Transfers, Cards).</p>
+        </div>
+        <div class="beginner-card">
+          <h4>2. CSS Styles Bleeding Across Apps</h4>
+          <p><strong>Mistake:</strong> Putting <code>button { padding: 20px; }</code> in Remote CSS accidentally resizes Host buttons. <strong>Fix:</strong> Use CSS Modules, prefixed Tailwind classes (e.g., <code>cart-</code>), or Shadow DOM encapsulation.</p>
+        </div>
+        <div class="beginner-card">
+          <h4>3. "Shared module not available for eager consumption"</h4>
+          <p><strong>Mistake:</strong> Importing React synchronously on line 1 of <code>src/index.js</code>. <strong>Fix:</strong> Put only <code>import('./bootstrap');</code> inside <code>index.js</code> so Module Federation negotiates shared React before rendering.</p>
+        </div>
+        <div class="beginner-card">
+          <h4>4. Localhost CORS Errors</h4>
+          <p><strong>Mistake:</strong> Host on <code>:5000</code> blocked from fetching <code>:5001/remoteEntry.js</code>. <strong>Fix:</strong> Enable <code>Access-Control-Allow-Origin: *</code> (or dev server <code>cors: true</code>) on Remote dev/CDN servers.</p>
+        </div>
+        <div class="beginner-card">
+          <h4>5. Missing Auth / Login Inside Remote</h4>
+          <p><strong>Mistake:</strong> Storing JWTs inside each Remote independently or forcing duplicate logins. <strong>Fix:</strong> Keep login owned strictly by the Host Shell and pass a tiny <code>getAccessToken()</code> helper down as a prop or SDK.</p>
+        </div>
+        <div class="beginner-card">
+          <h4>6. Relative Asset Paths 404 (Broken Images)</h4>
+          <p><strong>Mistake:</strong> Remote loads <code>/logo.png</code>, so browser asks the <em>Host</em> domain for it and gets 404. <strong>Fix:</strong> Set <code>output.publicPath: 'auto'</code> in Webpack or import images as ES modules.</p>
+        </div>
+      </div>
+    </section>
 
     <!-- ── SECTION 1: The Fundamentals ── -->
     <section class="mfe-section" id="section-01">
@@ -984,6 +1548,23 @@
         making dynamic code sharing a first-class citizen of JavaScript bundlers.
       </p>
 
+      <div class="callout callout-beginner">
+        <div class="callout-title">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="16" x2="12" y2="12"></line>
+            <line x1="12" y1="8" x2="12.01" y2="8"></line>
+          </svg>
+          Beginner Translation: What Is Module Federation Doing?
+        </div>
+        <p>
+          Normally in React, <code>import Cart from './Cart'</code> expects <code>Cart.js</code> to sit on your laptop at
+          build time. Module Federation lets you write <code>import('paymentsRemote/QuickTransferWidget')</code> and
+          fetch that file live over HTTPS from another team's deployed website—while automatically sharing your already
+          downloaded React library so the user never downloads React twice.
+        </p>
+      </div>
+
       <h3>How Module Federation Works Under the Hood</h3>
       <p>
         Module Federation operates through three primary building blocks:
@@ -1117,6 +1698,23 @@ module.exports = {
         3. You might have more than one copy of React in the same app
       </div>
 
+      <div class="callout callout-beginner">
+        <div class="callout-title">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="16" x2="12" y2="12"></line>
+            <line x1="12" y1="8" x2="12.01" y2="8"></line>
+          </svg>
+          Beginner Translation: Why Does "Two Copies of React" Crash?
+        </div>
+        <p>
+          Think of React like a clipboard holding all active hooks (<code>useState</code>). If the Host writes hooks onto
+          Clipboard #1, and your Remote component loads its own private React copy and looks at Clipboard #2, Clipboard #2
+          is empty—so React crashes immediately. Marking React as <code>singleton: true</code> forces every MFE to use
+          the exact same clipboard.
+        </p>
+      </div>
+
       <h3>Configuring Singletons &amp; Semantic Versioning</h3>
       <p>
         To prevent this, Module Federation provides three critical flags inside the <code>shared</code> configuration
@@ -1151,6 +1749,23 @@ module.exports = {
       <p>
         How do micro-frontends communicate without creating catastrophic coupling?
       </p>
+
+      <div class="callout callout-beginner">
+        <div class="callout-title">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="16" x2="12" y2="12"></line>
+            <line x1="12" y1="8" x2="12.01" y2="8"></line>
+          </svg>
+          Beginner Translation: Rules of Thumb for Talking Between MFEs
+        </div>
+        <p>
+          Keep local component state (like whether a dropdown is open or what the user typed in a filter) strictly
+          <strong>inside its own MFE</strong>. Only broadcast tiny, infrequent cross-app facts—such as <em>"user switched
+            currency to USD"</em> or <em>"cart now has 3 items"</em>—via the URL, props, or browser
+          <code>CustomEvent</code> messages.
+        </p>
+      </div>
 
       <h3>The Anti-Pattern: Shared Mutable State (The Global Window Dump)</h3>
       <p>
@@ -1361,6 +1976,22 @@ export const mount = (el: HTMLElement, { initialPath = '/', onNavigate }: MountO
         serving the Payments MFE <code>remoteEntry.js</code> goes down, returns an HTTP 504 Gateway Timeout, or serves
         corrupted JavaScript?
       </p>
+
+      <div class="callout callout-beginner">
+        <div class="callout-title">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="16" x2="12" y2="12"></line>
+            <line x1="12" y1="8" x2="12.01" y2="8"></line>
+          </svg>
+          Beginner Translation: What Is a "Blast Radius" &amp; "Circuit Breaker"?
+        </div>
+        <p>
+          Just like electrical circuit breakers in your home trip one kitchen switch instead of blacking out the entire
+          house, wrapping each Remote MFE inside an Error Boundary + Timeout ensures a crash in the "Promotions Box"
+          only shows a friendly fallback card in that one box—keeping navigation, login, and balances 100% usable.
+        </p>
+      </div>
 
       <h3>The Remote Module Circuit Breaker</h3>
       <p>
@@ -1768,7 +2399,7 @@ export const PaymentsMfeWrapper: React.FC = () =&gt; {
       });
     }
   </script>
-  <script src="app.js?v=20261114-v1" defer></script>
+  <script src="app.js?v=20270101-v1" defer></script>
 </body>
 
 </html>
